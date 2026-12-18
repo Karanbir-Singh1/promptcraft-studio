@@ -73,7 +73,7 @@ When your final brand name and domain are ready:
 2. Set production environment variables (`NEXT_PUBLIC_SITE_URL`, `GEMINI_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, etc.).
 3. **Google Search Console & Bing Webmaster Tools:**
    - Set `NEXT_PUBLIC_GSC_VERIFICATION` and `NEXT_PUBLIC_BING_VERIFICATION` to render the verification `<meta>` tags automatically.
-   - Submit `https://yourdomain.com/sitemap.xml` in both consoles.
+   - Submit `https://www.promptcrafts.site/sitemap.xml` in both consoles.
    - Review the **Pages** / **Indexing** report to verify `/tools/*`, `/hi/tools/*`, `/guides/*`, and `/category/*` are indexed while `/search` (`noindex`) and `/api/*` (`Disallow`) stay excluded.
 4. **Google AdSense Activation (Only After Approval):**
    - Add your authorized `ADSENSE_PUBLISHER_ID` (`pub-xxxxxxxxxxxxxxxx`) and `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` (`ca-pub-xxxxxxxxxxxxxxxx`).

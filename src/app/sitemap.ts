@@ -20,13 +20,21 @@ const STATIC_PUBLIC_ROUTES = [
   "/dmca-copyright",
 ];
 
+function toAbsoluteUrl(baseUrl: string, path: string): string {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  if (normalizedPath === "/") {
+    return `${baseUrl}/`;
+  }
+  return `${baseUrl}${normalizedPath.replace(/\/+$/, "")}`;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.siteUrl;
   const now = new Date("2026-12-10");
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_PUBLIC_ROUTES.map(
     (route) => ({
-      url: `${baseUrl}${route}`,
+      url: toAbsoluteUrl(baseUrl, route),
       lastModified: now,
       changeFrequency: route === "/" || route === "/tools" ? "weekly" : "monthly",
       priority: route === "/" ? 1.0 : route === "/hi" ? 0.9 : 0.7,
@@ -34,9 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ? {
             alternates: {
               languages: {
-                en: `${baseUrl}/`,
-                hi: `${baseUrl}/hi`,
-                "x-default": `${baseUrl}/`,
+                en: toAbsoluteUrl(baseUrl, "/"),
+                hi: toAbsoluteUrl(baseUrl, "/hi"),
+                "x-default": toAbsoluteUrl(baseUrl, "/"),
               },
             },
           }
@@ -45,9 +53,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ? {
             alternates: {
               languages: {
-                hi: `${baseUrl}/hi`,
-                en: `${baseUrl}/`,
-                "x-default": `${baseUrl}/`,
+                hi: toAbsoluteUrl(baseUrl, "/hi"),
+                en: toAbsoluteUrl(baseUrl, "/"),
+                "x-default": toAbsoluteUrl(baseUrl, "/"),
               },
             },
           }
@@ -57,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const categoryEntries: MetadataRoute.Sitemap = getEnglishCategories().map(
     (cat) => ({
-      url: `${baseUrl}${cat.canonicalUrl}`,
+      url: toAbsoluteUrl(baseUrl, cat.canonicalUrl),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.85,
@@ -65,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   const toolEntries: MetadataRoute.Sitemap = getPublishedTools().map((tool) => ({
-    url: `${baseUrl}${tool.canonicalUrl}`,
+    url: toAbsoluteUrl(baseUrl, tool.canonicalUrl),
     lastModified: now,
     changeFrequency: "weekly",
     priority: tool.featured ? 0.9 : 0.8,
@@ -73,12 +81,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? {
           alternates: {
             languages: {
-              [tool.locale]: `${baseUrl}${tool.canonicalUrl}`,
-              [tool.locale === "en" ? "hi" : "en"]: `${baseUrl}${tool.alternateLocaleUrl}`,
+              [tool.locale]: toAbsoluteUrl(baseUrl, tool.canonicalUrl),
+              [tool.locale === "en" ? "hi" : "en"]: toAbsoluteUrl(
+                baseUrl,
+                tool.alternateLocaleUrl
+              ),
               "x-default":
                 tool.locale === "en"
-                  ? `${baseUrl}${tool.canonicalUrl}`
-                  : `${baseUrl}${tool.alternateLocaleUrl}`,
+                  ? toAbsoluteUrl(baseUrl, tool.canonicalUrl)
+                  : toAbsoluteUrl(baseUrl, tool.alternateLocaleUrl),
             },
           },
         }
@@ -86,16 +97,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const guideEntries: MetadataRoute.Sitemap = getAllGuides().map((guide) => ({
-    url: `${baseUrl}/guides/${guide.slug}`,
+    url: toAbsoluteUrl(baseUrl, `/guides/${guide.slug}`),
     lastModified: new Date(guide.updatedAt),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
 
-  return [
+  const allEntries = [
     ...staticEntries,
     ...categoryEntries,
     ...toolEntries,
     ...guideEntries,
   ];
+
+  // Deduplicate by URL to ensure sitemap never contains duplicate entries
+  const seen = new Set<string>();
+  return allEntries.filter((entry) => {
+    if (seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  });
 }

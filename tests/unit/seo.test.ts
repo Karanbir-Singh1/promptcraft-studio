@@ -1,16 +1,35 @@
 import { describe, expect, it } from "vitest";
+import { siteConfig } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildGuideArticleJsonLd,
+  buildOrganizationJsonLd,
   buildToolWebAppJsonLd,
+  buildWebSiteJsonLd,
 } from "@/lib/seo/jsonld";
 import { getToolById } from "@/data/tools";
 import { getAllGuides } from "@/data/guides";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
+const PRODUCTION_ORIGIN = "https://www.promptcrafts.site";
+
 describe("Technical SEO, Hreflang, JSON-LD & Sitemap", () => {
-  it("builds reciprocal hreflang alternates for English and Hindi equivalents", () => {
+  it("uses the official production domain and never emits placeholder example.com URLs", () => {
+    expect(siteConfig.siteUrl).toBe(PRODUCTION_ORIGIN);
+    expect(siteConfig.siteUrl).not.toContain("example.com");
+    expect(siteConfig.supportEmail).not.toContain("example.com");
+
+    const org = buildOrganizationJsonLd();
+    const website = buildWebSiteJsonLd();
+    expect(org.url).toBe(PRODUCTION_ORIGIN);
+    expect(website.url).toBe(PRODUCTION_ORIGIN);
+    expect(website.potentialAction.target.urlTemplate).toBe(
+      `${PRODUCTION_ORIGIN}/search?q={search_term_string}`
+    );
+  });
+
+  it("builds reciprocal hreflang alternates and OG/Twitter metadata with the production domain", () => {
     const enMeta = buildPageMetadata({
       title: "YouTube Script Generator",
       description: "Write YouTube scripts.",
@@ -19,11 +38,16 @@ describe("Technical SEO, Hreflang, JSON-LD & Sitemap", () => {
       alternateLocalePath: "/hi/tools/youtube-script-generator",
     });
 
-    expect(enMeta.alternates?.canonical).toContain("/tools/youtube-script-generator");
+    expect(enMeta.alternates?.canonical).toBe(
+      `${PRODUCTION_ORIGIN}/tools/youtube-script-generator`
+    );
+    expect(enMeta.openGraph?.url).toBe(
+      `${PRODUCTION_ORIGIN}/tools/youtube-script-generator`
+    );
     expect(enMeta.alternates?.languages).toMatchObject({
-      en: expect.stringContaining("/tools/youtube-script-generator"),
-      hi: expect.stringContaining("/hi/tools/youtube-script-generator"),
-      "x-default": expect.stringContaining("/tools/youtube-script-generator"),
+      en: `${PRODUCTION_ORIGIN}/tools/youtube-script-generator`,
+      hi: `${PRODUCTION_ORIGIN}/hi/tools/youtube-script-generator`,
+      "x-default": `${PRODUCTION_ORIGIN}/tools/youtube-script-generator`,
     });
 
     const hiMeta = buildPageMetadata({
@@ -34,10 +58,13 @@ describe("Technical SEO, Hreflang, JSON-LD & Sitemap", () => {
       alternateLocalePath: "/tools/youtube-script-generator",
     });
 
+    expect(hiMeta.alternates?.canonical).toBe(
+      `${PRODUCTION_ORIGIN}/hi/tools/youtube-script-generator`
+    );
     expect(hiMeta.alternates?.languages).toMatchObject({
-      hi: expect.stringContaining("/hi/tools/youtube-script-generator"),
-      en: expect.stringContaining("/tools/youtube-script-generator"),
-      "x-default": expect.stringContaining("/tools/youtube-script-generator"),
+      hi: `${PRODUCTION_ORIGIN}/hi/tools/youtube-script-generator`,
+      en: `${PRODUCTION_ORIGIN}/tools/youtube-script-generator`,
+      "x-default": `${PRODUCTION_ORIGIN}/tools/youtube-script-generator`,
     });
   });
 
@@ -45,6 +72,7 @@ describe("Technical SEO, Hreflang, JSON-LD & Sitemap", () => {
     const tool = getToolById("google-flow-prompt-generator")!;
     const jsonld = buildToolWebAppJsonLd(tool) as Record<string, unknown>;
     expect(jsonld["@type"]).toBe("WebApplication");
+    expect(jsonld.url).toBe(`${PRODUCTION_ORIGIN}/tools/google-flow-prompt-generator`);
     expect(jsonld.isAccessibleForFree).toBe(true);
     expect(jsonld.aggregateRating).toBeUndefined();
     expect(jsonld.review).toBeUndefined();
@@ -54,17 +82,34 @@ describe("Technical SEO, Hreflang, JSON-LD & Sitemap", () => {
     const guide = getAllGuides()[0];
     const jsonld = buildGuideArticleJsonLd(guide) as Record<string, unknown>;
     expect(jsonld["@type"]).toBe("Article");
+    expect(jsonld.url).toBe(`${PRODUCTION_ORIGIN}/guides/${guide.slug}`);
     expect(jsonld.headline).toBe(guide.title);
     expect(jsonld.datePublished).toBe(guide.publishedAt);
   });
 
-  it("sitemap includes published tools and guides and excludes gated tools and /search", () => {
+  it("sitemap uses production domain for all entries, has no duplicates, and excludes gated tools and /search", () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
 
-    expect(urls.some((u) => u.endsWith("/tools/google-flow-prompt-generator"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/hi/tools/youtube-script-generator"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/guides/how-to-write-effective-google-flow-prompts"))).toBe(true);
+    expect(urls.length).toBe(71);
+    expect(new Set(urls).size).toBe(urls.length);
+
+    for (const entry of entries) {
+      expect(entry.url.startsWith(`${PRODUCTION_ORIGIN}/`)).toBe(true);
+      expect(entry.url).not.toContain("example.com");
+      if (entry.alternates?.languages) {
+        for (const altUrl of Object.values(entry.alternates.languages)) {
+          expect(String(altUrl).startsWith(`${PRODUCTION_ORIGIN}/`)).toBe(true);
+          expect(String(altUrl)).not.toContain("example.com");
+        }
+      }
+    }
+
+    expect(urls).toContain(`${PRODUCTION_ORIGIN}/tools/google-flow-prompt-generator`);
+    expect(urls).toContain(`${PRODUCTION_ORIGIN}/hi/tools/youtube-script-generator`);
+    expect(urls).toContain(
+      `${PRODUCTION_ORIGIN}/guides/how-to-write-effective-google-flow-prompts`
+    );
 
     // Gated and non-indexable exclusions
     expect(urls.some((u) => u.endsWith("/tools/ai-video-generator"))).toBe(false);
@@ -75,10 +120,11 @@ describe("Technical SEO, Hreflang, JSON-LD & Sitemap", () => {
     expect(urls.some((u) => u.endsWith("/search"))).toBe(false);
   });
 
-  it("robots.txt disallows /api/ and /search", () => {
+  it("robots.txt disallows /api/ and /search and points to the production sitemap", () => {
     const cfg = robots();
     const rules = Array.isArray(cfg.rules) ? cfg.rules[0] : cfg.rules;
     expect(rules.disallow).toContain("/api/");
     expect(rules.disallow).toContain("/search");
+    expect(cfg.sitemap).toBe(`${PRODUCTION_ORIGIN}/sitemap.xml`);
   });
 });

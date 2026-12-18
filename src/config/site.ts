@@ -1,12 +1,33 @@
+const DEFAULT_SITE_URL = "https://www.promptcrafts.site";
+const DEFAULT_SUPPORT_EMAIL = "hello@promptcrafts.site";
+
+function isPlaceholderHost(hostname: string): boolean {
+  const lower = hostname.toLowerCase();
+  return lower === "example.com" || lower.endsWith(".example.com");
+}
+
 function normalizeSiteUrl(raw?: string): string {
-  const fallback = "https://promptcraft.example.com";
-  if (!raw || !raw.trim()) return fallback;
+  if (!raw || !raw.trim()) return DEFAULT_SITE_URL;
   try {
     const parsed = new URL(raw.trim());
+    if (
+      (parsed.protocol !== "https:" && parsed.protocol !== "http:") ||
+      isPlaceholderHost(parsed.hostname)
+    ) {
+      return DEFAULT_SITE_URL;
+    }
     return parsed.origin;
   } catch {
-    return fallback;
+    return DEFAULT_SITE_URL;
   }
+}
+
+function normalizeSupportEmail(raw?: string): string {
+  const trimmed = raw?.trim();
+  if (!trimmed || trimmed.toLowerCase().endsWith(".example.com") || trimmed.toLowerCase().endsWith("@example.com")) {
+    return DEFAULT_SUPPORT_EMAIL;
+  }
+  return trimmed;
 }
 
 export const siteConfig = {
@@ -15,9 +36,7 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_BRAND_TAGLINE?.trim() ||
     "Practical AI Tools for Content Creators",
   siteUrl: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
-  supportEmail:
-    process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() ||
-    "hello@promptcraft.example.com",
+  supportEmail: normalizeSupportEmail(process.env.NEXT_PUBLIC_SUPPORT_EMAIL),
   defaultLocale: "en" as const,
   locales: ["en", "hi"] as const,
   editorialTeam: {
