@@ -1,0 +1,52 @@
+import Link from "next/link";
+import { siteConfig } from "@/config/site";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { PolicyPageShell } from "@/components/layout/PolicyPageShell";
+
+export const metadata = buildPageMetadata({
+  title: "Cookie Policy",
+  description: `Cookie and local browser storage disclosure for ${siteConfig.brandName}, including Google Consent Mode v2 and EEA/UK/CH preferences.`,
+  canonicalPath: "/cookie-policy",
+});
+
+export default function CookiePolicyPage() {
+  return (
+    <PolicyPageShell
+      title="Cookie Policy"
+      subtitle={`How ${siteConfig.brandName} uses browser storage, optional analytics, and consent-managed advertising cookies.`}
+      canonicalPath="/cookie-policy"
+    >
+      <section>
+        <h2>1. Essential Local Browser Storage</h2>
+        <p>
+          We store light/dark theme preferences, your privacy consent choice, optional favorite tool bookmarks, and recent local prompt previews inside your browser&apos;s <code>localStorage</code>. These stay on your device and are not used for cross-site tracking.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Optional Analytics &amp; Consent Mode</h2>
+        <p>
+          When Google Analytics 4 is configured, Google Consent Mode v2 keeps <code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> set to <strong>denied</strong> by default until you explicitly choose to accept them in our privacy banner or via a certified Consent Management Platform (CMP) in the EEA, UK, and Switzerland.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Advertising Cookies (When Enabled)</h2>
+        <p>
+          Display advertising is disabled until the site completes review and approval. Once enabled, Google AdSense and participating partners may use cookies to serve relevant or non-personalized ads according to your consent status.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Managing Your Choices</h2>
+        <p>
+          You can clear cookies and site storage anytime through your browser privacy controls, or write to us via{" "}
+          <Link href="/contact" className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+            Contact Us
+          </Link>
+          .
+        </p>
+      </section>
+    </PolicyPageShell>
+  );
+}

@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import "@/app/globals.css";
+import { siteConfig } from "@/config/site";
+import { fontClassNames } from "@/lib/fonts";
+import { ThemeInitScript, ThemeProvider } from "@/components/layout/ThemeProvider";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { ConsentBanner } from "@/components/consent/ConsentBanner";
+import {
+  getSerializedSearchTools,
+  ShellAnalyticsAndAdScripts,
+} from "@/components/layout/ShellScripts";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
+  title: {
+    default: `${siteConfig.brandName} — हिंदी और हिंग्लिश क्रिएटर टूल्स`,
+    template: `%s | ${siteConfig.brandName}`,
+  },
+  description:
+    "हिंदी (देवनागरी), रोमन हिंदी और हिंग्लिश में YouTube स्क्रिप्ट, वॉइस-ओवर स्क्रिप्ट, डॉक्यूमेंट्री नैरेशन और AI वीडियो प्रॉम्प्ट तैयार करें।",
+  verification: {
+    ...(siteConfig.verification.google ? { google: siteConfig.verification.google } : {}),
+    ...(siteConfig.verification.bing
+      ? { other: { "msvalidate.01": siteConfig.verification.bing } }
+      : {}),
+  },
+};
+
+export default function HindiRootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const searchTools = getSerializedSearchTools();
+
+  return (
+    <html lang="hi" className={`${fontClassNames} h-full`} suppressHydrationWarning>
+      <head>
+        <ThemeInitScript />
+      </head>
+      <body className="flex min-h-full flex-col bg-white text-slate-900 dark:bg-[#0b1120] dark:text-slate-100">
+        <ShellAnalyticsAndAdScripts />
+        <ThemeProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          >
+            मुख्य सामग्री पर जाएं
+          </a>
+          <Header searchTools={searchTools} locale="hi" />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <ConsentBanner />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
