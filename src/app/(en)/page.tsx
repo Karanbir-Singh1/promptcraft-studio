@@ -11,12 +11,13 @@ import {
   Video,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getAllHubHreflangMap } from "@/lib/i18n/config";
+import { getAllHubHreflangMap, LANGUAGE_LIST } from "@/lib/i18n/config";
 import { CATEGORIES } from "@/config/categories";
 import {
   getFeaturedToolsByCategory,
   getPopularTools,
   getPublishedTools,
+  getToolById,
 } from "@/data/tools";
 import { getAllGuides } from "@/data/guides";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -24,6 +25,7 @@ import { buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ToolCard } from "@/components/tools/ToolCard";
 import { HomeSearchBar } from "@/components/search/HomeSearchBar";
+import { MultilingualCreatorSection } from "@/components/home/MultilingualCreatorSection";
 import { getSerializedSearchTools } from "@/components/layout/ShellScripts";
 
 export const metadata = buildPageMetadata({
@@ -96,7 +98,33 @@ export default function HomePage() {
   const popularTools = getPopularTools(8);
   const flowVeoTools = getFeaturedToolsByCategory("google-flow-veo-tools", 6);
   const youtubeTools = getFeaturedToolsByCategory("youtube-social-tools", 6);
-  const hindiTools = getFeaturedToolsByCategory("hindi-creator-tools", 6);
+  const hindiTools = getFeaturedToolsByCategory("hindi-creator-tools", 6).map(
+    (t) => ({
+      id: t.id,
+      name: t.name,
+      tagline: t.tagline,
+      canonicalUrl: t.canonicalUrl,
+      locale: t.locale,
+    })
+  );
+  const multilingualShowcaseIds = [
+    "language-translator",
+    "multilingual-prompt-translator",
+    "chatgpt-prompt-generator",
+    "text-rewriter",
+    "youtube-script-generator",
+    "seo-meta-description-generator",
+  ];
+  const multilingualTools = multilingualShowcaseIds
+    .map((id) => getToolById(id))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t && t.status === "published"))
+    .map((t) => ({
+      id: t.id,
+      name: t.name,
+      tagline: t.tagline,
+      canonicalUrl: t.canonicalUrl,
+      locale: t.locale,
+    }));
   const latestGuides = getAllGuides().slice(0, 6);
   const publishedCount = getPublishedTools().length;
 
@@ -206,7 +234,7 @@ export default function HomePage() {
             <span className="h-1.5 w-1.5 rounded-full bg-[#C9A96E]" aria-hidden="true" />
             <span>{publishedCount} Published Creator Tools</span>
             <span className="text-white/30" aria-hidden="true">•</span>
-            <span className="text-[#C9A96E]">English &amp; हिंदी / Hinglish</span>
+            <span className="text-[#C9A96E]">{LANGUAGE_LIST.length} Languages Supported</span>
           </p>
 
           <h1 className="cosmo-fade-up-delay-1 mt-6 text-4xl font-bold tracking-tight text-[#F5F5F7] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
@@ -236,10 +264,10 @@ export default function HomePage() {
               Try Google Flow Builder
             </Link>
             <Link
-              href="/hi"
+              href="#multilingual-tools"
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#10141E]/80 px-5 py-3 text-sm font-medium text-[#F5F5F7] backdrop-blur-md transition-all hover:border-[#2563EB]/60 hover:bg-[#151B26]"
             >
-              हिंदी व हिंग्लिश टूल्स
+              Multilingual Tools
             </Link>
           </div>
         </div>
@@ -283,7 +311,7 @@ export default function HomePage() {
             Organized by creator workflow—from structured image prompting to multi-scene video and regional Hindi production.
           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {CATEGORIES.map((cat, idx) => {
               const Icon = CATEGORY_ICONS[cat.iconName] ?? Sparkles;
               const isWarm = idx % 2 === 0;
@@ -373,30 +401,11 @@ export default function HomePage() {
 
       <div className="cosmo-horizon-divider" />
 
-      {/* 7. Hindi & Hinglish Creator Tools */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#0b0f19] sm:text-3xl dark:text-[#F5F5F7]">
-              Hindi &amp; Hinglish Creator Tools (हिंदी क्रिएटर टूल्स)
-            </h2>
-            <p className="mt-1.5 text-sm text-slate-600 dark:text-[#9CA3AF]">
-              Dedicated Devanagari Hindi, Roman Hindi, and natural Hinglish utilities for YouTube narration, Shorts, documentaries, and AI video prompts.
-            </p>
-          </div>
-          <Link
-            href="/hi"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#a68242] hover:underline dark:text-[#C9A96E]"
-          >
-            Open Hindi Hub (/hi) <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {hindiTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
-        </div>
-      </section>
+      {/* 7. Multilingual Creator Tools */}
+      <MultilingualCreatorSection
+        hindiTools={hindiTools}
+        multilingualTools={multilingualTools}
+      />
 
       <div className="cosmo-horizon-divider" />
 

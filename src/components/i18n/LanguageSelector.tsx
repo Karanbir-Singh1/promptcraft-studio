@@ -82,12 +82,12 @@ export function LanguageSelector() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={dict.nav.selectLanguage}
-        className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E]/90 dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/55"
+        className="flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:border-[#a68242]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A96E] dark:border-[#252B36] dark:bg-[#10141E]/90 dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/55"
       >
-        <Globe className="h-3.5 w-3.5 text-[#a68242] dark:text-[#C9A96E]" />
-        <span className="max-w-[5.5rem] truncate">{meta.nativeName}</span>
+        <Globe className="h-3.5 w-3.5 shrink-0 text-[#a68242] dark:text-[#C9A96E]" />
+        <span className="hidden max-w-[5.5rem] truncate sm:inline">{meta.nativeName}</span>
         <ChevronDown
-          className={`h-3 w-3 opacity-60 transition-transform ${
+          className={`h-3 w-3 shrink-0 opacity-60 transition-transform ${
             open ? "rotate-180" : ""
           }`}
         />

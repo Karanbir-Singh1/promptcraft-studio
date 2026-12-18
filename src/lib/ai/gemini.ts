@@ -34,12 +34,20 @@ export async function generateWithGemini(params: {
         ? params.inputs.targetLanguage.trim()
         : null;
 
+  const requestedInputLang =
+    typeof params.inputs.inputLanguage === "string" &&
+    params.inputs.inputLanguage.trim() &&
+    params.inputs.inputLanguage !== "Auto-detect"
+      ? params.inputs.inputLanguage.trim()
+      : null;
+
   const systemInstruction = [
-    "You are an expert multilingual AI creator workflow specialist, prompt engineer, translator, and editor supporting 14 international languages.",
+    "You are an expert multilingual AI creator workflow specialist, prompt engineer, translator, and editor supporting 14 international languages plus Hinglish.",
     "Follow the user's tool specifications accurately. Never invent statistics, search volumes, fake testimonials, or external URLs.",
     "Output clean, directly usable text with no meta-chatter or preamble.",
+    requestedInputLang ? `The user's source input is in ${requestedInputLang}.` : "",
     requestedOutputLang
-      ? `Write the primary deliverable naturally and idiomatically in ${requestedOutputLang}.`
+      ? `Write the ENTIRE deliverable naturally, fluently, and idiomatically in ${requestedOutputLang}. Do not leave headings or body prose untranslated unless they are technical model flags (like --ar 16:9).`
       : "",
     params.tool.category === "google-flow-veo-tools"
       ? "For Veo 3.1 / Google Flow prompts: put cinematography first, then subject, single clear action, setting, lighting; separate spoken Dialogue in quotes, SFX:, and Ambient noise:; reframe exclusions positively; never imply affiliation with Google."

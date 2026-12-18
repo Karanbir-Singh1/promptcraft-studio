@@ -35,21 +35,48 @@ export function compileToolTemplate(
   tool: ToolDefinition,
   inputs: Record<string, string | boolean>
 ): string {
+  let rawOutput: string;
   if (MULTILINGUAL_IDS.has(tool.id)) {
-    return buildMultilingualToolOutput(tool.id, inputs);
+    rawOutput = buildMultilingualToolOutput(tool.id, inputs);
+  } else {
+    switch (tool.category) {
+      case "prompt-tools":
+        rawOutput = buildPromptCategoryOutput(tool.id, inputs);
+        break;
+      case "google-flow-veo-tools":
+        rawOutput = buildFlowVeoOutput(tool.id, inputs);
+        break;
+      case "video-production-tools":
+        rawOutput = buildVideoProductionOutput(tool.id, inputs);
+        break;
+      case "youtube-social-tools":
+        rawOutput = buildYoutubeSocialOutput(tool.id, inputs);
+        break;
+      case "hindi-creator-tools":
+        rawOutput = buildHindiOutput(tool.id, inputs);
+        break;
+      default:
+        rawOutput = "No template available for this category.";
+    }
   }
-  switch (tool.category) {
-    case "prompt-tools":
-      return buildPromptCategoryOutput(tool.id, inputs);
-    case "google-flow-veo-tools":
-      return buildFlowVeoOutput(tool.id, inputs);
-    case "video-production-tools":
-      return buildVideoProductionOutput(tool.id, inputs);
-    case "youtube-social-tools":
-      return buildYoutubeSocialOutput(tool.id, inputs);
-    case "hindi-creator-tools":
-      return buildHindiOutput(tool.id, inputs);
-    default:
-      return "No template available for this category.";
+
+  // If user selected a non-default Output Language on a non-multilingual template,
+  // annotate clearly and transparently without fabricating fake translations.
+  const outLang =
+    typeof inputs.outputLanguage === "string" ? inputs.outputLanguage.trim() : "";
+  const isDefaultLang =
+    !outLang ||
+    (tool.locale === "en" && outLang === "English") ||
+    (tool.locale === "hi" && (outLang === "Hindi" || outLang === "Hinglish"));
+
+  if (!MULTILINGUAL_IDS.has(tool.id) && !isDefaultLang) {
+    return [
+      `[Target Output Language: ${outLang}]`,
+      rawOutput,
+      "",
+      `[Multilingual Note] Instant Template Mode delivers the verified structured blueprint above. Enable "AI Refinement" (Gemini) for full native-language generation in ${outLang}.`,
+    ].join("\n");
   }
+
+  return rawOutput;
 }

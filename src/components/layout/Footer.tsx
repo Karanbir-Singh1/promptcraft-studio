@@ -39,6 +39,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/category/writing-tools" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
+                  AI Writing &amp; Editing Tools
+                </Link>
+              </li>
+              <li>
+                <Link href="/category/language-tools" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
+                  Language &amp; Translation Tools
+                </Link>
+              </li>
+              <li>
                 <Link href="/category/prompt-tools" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
                   AI Prompt &amp; Image Tools
                 </Link>
@@ -162,7 +172,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-6 text-xs sm:flex-row sm:items-center dark:border-[#252B36]">
           <p>
-            © {new Date().getFullYear()} {siteConfig.brandName}. Built for international English &amp; Hindi creators.
+            © {new Date().getFullYear()} {siteConfig.brandName}. Built for international creators across 14 languages.
           </p>
           <p>
             Contact:{" "}

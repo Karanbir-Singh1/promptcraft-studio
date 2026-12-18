@@ -163,10 +163,17 @@ export const LANGUAGE_LIST: LanguageMeta[] = SUPPORTED_LOCALES.map(
   (code) => LANGUAGES[code]
 );
 
-export const OUTPUT_LANGUAGE_OPTIONS = LANGUAGE_LIST.map((lang) => ({
-  value: lang.englishName,
-  label: `${lang.nativeName} (${lang.englishName})`,
-}));
+export const OUTPUT_LANGUAGE_OPTIONS = [
+  ...LANGUAGE_LIST.slice(0, 2).map((lang) => ({
+    value: lang.englishName,
+    label: `${lang.nativeName} (${lang.englishName})`,
+  })),
+  { value: "Hinglish", label: "Hinglish (Hindi + English)" },
+  ...LANGUAGE_LIST.slice(2).map((lang) => ({
+    value: lang.englishName,
+    label: `${lang.nativeName} (${lang.englishName})`,
+  })),
+];
 
 export function isSupportedLocale(value: string): value is AppLocale {
   return (SUPPORTED_LOCALES as readonly string[]).includes(value);

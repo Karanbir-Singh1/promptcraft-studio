@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
-import { LANGUAGES } from "@/lib/i18n/config";
+import { LANGUAGES, OUTPUT_LANGUAGE_OPTIONS } from "@/lib/i18n/config";
 import {
   Bookmark,
   Check,
@@ -64,15 +64,58 @@ function getStorageServerSnapshot(): string {
 export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
   const isHindi = tool.locale === "hi";
   const { locale: activeSiteLocale } = useLanguage();
-  const [inputs, setInputs] = useState<Record<string, string | boolean>>(() =>
-    buildInitialValues(tool)
+  const hasOwnLanguageField = useMemo(
+    () =>
+      tool.fields.some(
+        (f) => f.name === "outputLanguage" || f.name === "targetLanguage"
+      ),
+    [tool.fields]
   );
 
-  // Sync outputLanguage / targetLanguage field when user switches site language via Globe selector
+  const [inputs, setInputs] = useState<Record<string, string | boolean>>(() => ({
+    ...buildInitialValues(tool),
+    ...(!hasOwnLanguageField
+      ? {
+          inputLanguage: "Auto-detect",
+          outputLanguage: isHindi ? "Hindi" : "English",
+        }
+      : {}),
+  }));
+
+  // Pre-select outputLanguage from ?lang= query param when launched from Multilingual Creator Tools
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang")?.trim();
+      if (urlLang) {
+        const match = OUTPUT_LANGUAGE_OPTIONS.find(
+          (o) => o.value.toLowerCase() === urlLang.toLowerCase()
+        );
+        if (match) {
+          setInputs((prev) => ({
+            ...prev,
+            outputLanguage: match.value,
+            ...(tool.fields.some((f) => f.name === "targetLanguage")
+              ? { targetLanguage: match.value }
+              : {}),
+          }));
+        }
+      }
+    } catch {
+      // Ignore URL parsing errors
+    }
+  }, [tool.fields]);
+
+  // Keep website interface language and tool output language independently configurable
+  // Only initialize when site locale is explicitly non-English on first mount if user hasn't picked via ?lang=
   useEffect(() => {
     const langMeta = LANGUAGES[activeSiteLocale];
     if (!langMeta) return;
-    const hasOutputLang = tool.fields.some((f) => f.name === "outputLanguage");
+    if (typeof window !== "undefined" && window.location.search.includes("lang=")) {
+      return;
+    }
+    const hasOutputLang =
+      !hasOwnLanguageField || tool.fields.some((f) => f.name === "outputLanguage");
     const hasTargetLang = tool.fields.some((f) => f.name === "targetLanguage");
     if (!hasOutputLang && !hasTargetLang) return;
     setInputs((prev) => ({
@@ -82,7 +125,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
         ? { targetLanguage: langMeta.englishName }
         : {}),
     }));
-  }, [activeSiteLocale, tool.fields]);
+  }, [activeSiteLocale, hasOwnLanguageField, tool.fields]);
   const [mode, setMode] = useState<"template" | "ai">("template");
   const [output, setOutput] = useState("");
   const [isEditing, setIsEditing] = useState(false);
@@ -438,6 +481,67 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
       <div className="grid divide-y divide-slate-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-[#252B36]">
         {/* Left Panel: Inputs */}
         <div className="space-y-4 p-4 sm:p-6 lg:col-span-5">
+          {/* Reusable Multilingual Input/Output Language Controls (for tools without built-in language fields) */}
+          {!hasOwnLanguageField && (
+            <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-2 dark:border-[#252B36] dark:bg-[#0A0E17]/80">
+              <div>
+                <label
+                  htmlFor={`field-${tool.id}-inputLanguage`}
+                  className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-[#9CA3AF]"
+                >
+                  {isHindi ? "इनपुट भाषा" : "Input Language"}
+                </label>
+                <select
+                  id={`field-${tool.id}-inputLanguage`}
+                  value={
+                    typeof inputs.inputLanguage === "string"
+                      ? inputs.inputLanguage
+                      : "Auto-detect"
+                  }
+                  onChange={(e) =>
+                    handleFieldChange("inputLanguage", e.target.value)
+                  }
+                  className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-[#0b0f19] focus:border-[#C9A96E] focus:outline-none dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7]"
+                >
+                  <option value="Auto-detect">Auto-detect</option>
+                  {OUTPUT_LANGUAGE_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label
+                  htmlFor={`field-${tool.id}-outputLanguage`}
+                  className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-[#9CA3AF]"
+                >
+                  {isHindi ? "आउटपुट भाषा" : "Output Language"}
+                </label>
+                <select
+                  id={`field-${tool.id}-outputLanguage`}
+                  value={
+                    typeof inputs.outputLanguage === "string"
+                      ? inputs.outputLanguage
+                      : isHindi
+                        ? "Hindi"
+                        : "English"
+                  }
+                  onChange={(e) =>
+                    handleFieldChange("outputLanguage", e.target.value)
+                  }
+                  className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-[#0b0f19] focus:border-[#C9A96E] focus:outline-none dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7]"
+                >
+                  {OUTPUT_LANGUAGE_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          )}
+
           {tool.fields.map((field) => {
             const val = inputs[field.name];
             const id = `field-${tool.id}-${field.name}`;
