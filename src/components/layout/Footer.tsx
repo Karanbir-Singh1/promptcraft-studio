@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   return (
@@ -11,11 +11,9 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-slate-900 dark:text-white"
+              className="inline-flex items-center gap-2.5 text-slate-900 dark:text-white"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
-                <Sparkles className="h-3.5 w-3.5" />
-              </span>
+              <BrandLogo size="sm" />
               <span className="text-base font-bold">{siteConfig.brandName}</span>
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed">

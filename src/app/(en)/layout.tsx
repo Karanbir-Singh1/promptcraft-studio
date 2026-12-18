@@ -20,6 +20,19 @@ export const metadata: Metadata = {
   },
   description:
     "Create better AI prompts, Google Flow & Veo 3.1 video scenes, YouTube scripts, thumbnail concepts, and Hindi/Hinglish content with free creator utilities.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: [{ url: "/favicon.ico" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
   verification: {
     ...(siteConfig.verification.google ? { google: siteConfig.verification.google } : {}),
     ...(siteConfig.verification.bing

@@ -73,7 +73,7 @@ export function buildPageMetadata({
       ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
       images: [
         {
-          url: `${siteConfig.siteUrl}/opengraph-image`,
+          url: `${siteConfig.siteUrl}/og-image.png`,
           width: 1200,
           height: 630,
           alt: `${title} — ${siteConfig.brandName}`,
@@ -84,7 +84,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`${siteConfig.siteUrl}/opengraph-image`],
+      images: [`${siteConfig.siteUrl}/og-image.png`],
     },
   };
 }

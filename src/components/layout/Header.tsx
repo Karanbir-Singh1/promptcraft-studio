@@ -9,11 +9,11 @@ import {
   Menu,
   Moon,
   Search,
-  Sparkles,
   Sun,
   X,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { BrandLogo } from "./BrandLogo";
 import { useTheme } from "./ThemeProvider";
 import { CommandSearch, type ToolSearchItem } from "@/components/search/CommandSearch";
 import type { Locale } from "@/types/tool";
@@ -70,9 +70,7 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
             href={isHindi ? "/hi" : "/"}
             className="flex items-center gap-2.5 text-slate-900 dark:text-white"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-xs">
-              <Sparkles className="h-4 w-4" />
-            </span>
+            <BrandLogo size="md" priority />
             <span className="text-base font-bold tracking-tight">
               {siteConfig.brandName}
             </span>

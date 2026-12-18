@@ -25,10 +25,37 @@ describe("Technical SEO, Hreflang, JSON-LD & Sitemap", () => {
     const org = buildOrganizationJsonLd();
     const website = buildWebSiteJsonLd();
     expect(org.url).toBe(PRODUCTION_ORIGIN);
+    expect(org.logo.url).toBe(`${PRODUCTION_ORIGIN}/logo.png`);
     expect(website.url).toBe(PRODUCTION_ORIGIN);
     expect(website.potentialAction.target.urlTemplate).toBe(
       `${PRODUCTION_ORIGIN}/search?q={search_term_string}`
     );
+  });
+
+  it("includes all generated brand logo, favicon, manifest, and social preview assets in public/", () => {
+    const requiredAssets = [
+      "logo.png",
+      "favicon.ico",
+      "favicon-16x16.png",
+      "favicon-32x32.png",
+      "favicon-48x48.png",
+      "favicon-96x96.png",
+      "apple-touch-icon.png",
+      "android-chrome-192x192.png",
+      "android-chrome-512x512.png",
+      "og-image.png",
+      "site.webmanifest",
+    ];
+    for (const asset of requiredAssets) {
+      expect(fs.existsSync(path.resolve("public", asset))).toBe(true);
+    }
+
+    const meta = buildPageMetadata({
+      title: "PromptCraft Studio",
+      description: "Creator tools",
+      canonicalPath: "/",
+    });
+    expect(meta.twitter?.images).toEqual([`${PRODUCTION_ORIGIN}/og-image.png`]);
   });
 
   it("builds reciprocal hreflang alternates and OG/Twitter metadata with the production domain", () => {

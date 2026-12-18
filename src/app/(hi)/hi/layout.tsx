@@ -20,6 +20,19 @@ export const metadata: Metadata = {
   },
   description:
     "हिंदी (देवनागरी), रोमन हिंदी और हिंग्लिश में YouTube स्क्रिप्ट, वॉइस-ओवर स्क्रिप्ट, डॉक्यूमेंट्री नैरेशन और AI वीडियो प्रॉम्प्ट तैयार करें।",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: [{ url: "/favicon.ico" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
   verification: {
     ...(siteConfig.verification.google ? { google: siteConfig.verification.google } : {}),
     ...(siteConfig.verification.bing

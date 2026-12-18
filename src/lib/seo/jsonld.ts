@@ -1,12 +1,20 @@
 import { siteConfig } from "@/config/site";
 import type { GuideDefinition, ToolDefinition } from "@/types/tool";
 
+const organizationLogo = {
+  "@type": "ImageObject",
+  url: `${siteConfig.siteUrl}/logo.png`,
+  width: 512,
+  height: 512,
+};
+
 export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.brandName,
     url: siteConfig.siteUrl,
+    logo: organizationLogo,
     email: siteConfig.supportEmail,
     description: siteConfig.tagline,
   };
@@ -81,6 +89,7 @@ export function buildToolWebAppJsonLd(tool: ToolDefinition) {
       "@type": "Organization",
       name: siteConfig.brandName,
       url: siteConfig.siteUrl,
+      logo: organizationLogo,
     },
   };
 }
@@ -104,6 +113,7 @@ export function buildGuideArticleJsonLd(guide: GuideDefinition) {
       "@type": "Organization",
       name: siteConfig.brandName,
       url: siteConfig.siteUrl,
+      logo: organizationLogo,
     },
   };
 }
