@@ -3,6 +3,10 @@ import { siteConfig } from "@/config/site";
 import { getEnglishCategories } from "@/config/categories";
 import { getPublishedTools } from "@/data/tools";
 import { getAllGuides } from "@/data/guides";
+import {
+  DYNAMIC_HUB_LOCALES,
+  getAllHubHreflangMap,
+} from "@/lib/i18n/config";
 
 const STATIC_PUBLIC_ROUTES = [
   "/",
@@ -31,6 +35,7 @@ function toAbsoluteUrl(baseUrl: string, path: string): string {
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.siteUrl;
   const now = new Date("2026-12-10");
+  const hubHreflangs = getAllHubHreflangMap(baseUrl);
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_PUBLIC_ROUTES.map(
     (route) => ({
@@ -38,28 +43,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: route === "/" || route === "/tools" ? "weekly" : "monthly",
       priority: route === "/" ? 1.0 : route === "/hi" ? 0.9 : 0.7,
-      ...(route === "/"
+      ...(route === "/" || route === "/hi"
         ? {
             alternates: {
-              languages: {
-                en: toAbsoluteUrl(baseUrl, "/"),
-                hi: toAbsoluteUrl(baseUrl, "/hi"),
-                "x-default": toAbsoluteUrl(baseUrl, "/"),
-              },
+              languages: hubHreflangs,
             },
           }
         : {}),
-      ...(route === "/hi"
-        ? {
-            alternates: {
-              languages: {
-                hi: toAbsoluteUrl(baseUrl, "/hi"),
-                en: toAbsoluteUrl(baseUrl, "/"),
-                "x-default": toAbsoluteUrl(baseUrl, "/"),
-              },
-            },
-          }
-        : {}),
+    })
+  );
+
+  const localizedHubEntries: MetadataRoute.Sitemap = DYNAMIC_HUB_LOCALES.map(
+    (locale) => ({
+      url: toAbsoluteUrl(baseUrl, `/${locale}`),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: hubHreflangs,
+      },
     })
   );
 
@@ -105,6 +107,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const allEntries = [
     ...staticEntries,
+    ...localizedHubEntries,
     ...categoryEntries,
     ...toolEntries,
     ...guideEntries,

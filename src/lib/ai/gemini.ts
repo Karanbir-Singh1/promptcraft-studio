@@ -25,10 +25,22 @@ export async function generateWithGemini(params: {
   const ai = new GoogleGenAI({ apiKey });
   const model = getGeminiModelName();
 
+  const requestedOutputLang =
+    typeof params.inputs.outputLanguage === "string" &&
+    params.inputs.outputLanguage.trim()
+      ? params.inputs.outputLanguage.trim()
+      : typeof params.inputs.targetLanguage === "string" &&
+          params.inputs.targetLanguage.trim()
+        ? params.inputs.targetLanguage.trim()
+        : null;
+
   const systemInstruction = [
-    "You are an expert AI creator workflow specialist, prompt engineer, and bilingual English/Hindi script editor.",
+    "You are an expert multilingual AI creator workflow specialist, prompt engineer, translator, and editor supporting 14 international languages.",
     "Follow the user's tool specifications accurately. Never invent statistics, search volumes, fake testimonials, or external URLs.",
     "Output clean, directly usable text with no meta-chatter or preamble.",
+    requestedOutputLang
+      ? `Write the primary deliverable naturally and idiomatically in ${requestedOutputLang}.`
+      : "",
     params.tool.category === "google-flow-veo-tools"
       ? "For Veo 3.1 / Google Flow prompts: put cinematography first, then subject, single clear action, setting, lighting; separate spoken Dialogue in quotes, SFX:, and Ambient noise:; reframe exclusions positively; never imply affiliation with Google."
       : "",

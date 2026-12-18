@@ -1,7 +1,11 @@
-export type Locale = "en" | "hi";
+import type { AppLocale } from "@/lib/i18n/config";
+
+export type Locale = AppLocale;
 
 export type CategorySlug =
   | "prompt-tools"
+  | "writing-tools"
+  | "language-tools"
   | "google-flow-veo-tools"
   | "video-production-tools"
   | "youtube-social-tools"

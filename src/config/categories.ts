@@ -18,6 +18,38 @@ export const CATEGORIES: CategoryDefinition[] = [
     iconName: "Sparkles",
   },
   {
+    slug: "writing-tools",
+    locale: "en",
+    name: "AI Writing & Editing Tools",
+    shortName: "Writing Tools",
+    h1: "AI Writing, Rewriting & Editing Tools",
+    description:
+      "Multilingual text rewriter, paragraph generator, grammar checker, text summarizer, sentence expander, and professional email builder.",
+    introParagraph:
+      "Draft, refine, summarize, and polish clear writing in 14 languages. Every utility below runs immediately in structured Template Mode without login and supports optional Gemini AI refinement.",
+    seoTitle: "AI Writing, Rewriting & Grammar Tools",
+    seoDescription:
+      "Rewrite text, check grammar, summarize articles, expand sentences, and write professional emails in 14 languages with free AI writing utilities.",
+    canonicalUrl: "/category/writing-tools",
+    iconName: "PenTool",
+  },
+  {
+    slug: "language-tools",
+    locale: "en",
+    name: "Language & Translation Tools",
+    shortName: "Language Tools",
+    h1: "Multilingual Language, Translation & Script Tools",
+    description:
+      "Language translator, automatic language detector, multi-script transliteration, vocabulary builder, sentence simplifier, tone converter, and prompt translator.",
+    introParagraph:
+      "Work effortlessly across 14 international languages—including Arabic (RTL), Hindi, Spanish, French, German, Japanese, Korean, Chinese, Russian, Bengali, and Punjabi. Detect scripts, transliterate phonetically, adjust formality, and translate AI prompts without breaking technical parameters.",
+    seoTitle: "Language Translator, Detector & Transliteration Tools",
+    seoDescription:
+      "Detect languages, transliterate scripts, translate text and AI prompts, simplify sentences, and convert formal/informal tone across 14 languages.",
+    canonicalUrl: "/category/language-tools",
+    iconName: "Languages",
+  },
+  {
     slug: "google-flow-veo-tools",
     locale: "en",
     name: "Google Flow & Veo Tools",

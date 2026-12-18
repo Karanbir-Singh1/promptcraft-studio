@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { SUPPORTED_LOCALES, type AppLocale } from "@/lib/i18n/config";
 import type { GuideDefinition, ToolDefinition } from "@/types/tool";
 
 const organizationLogo = {
@@ -26,7 +27,7 @@ export function buildWebSiteJsonLd() {
     "@type": "WebSite",
     name: siteConfig.brandName,
     url: siteConfig.siteUrl,
-    inLanguage: ["en", "hi"],
+    inLanguage: [...SUPPORTED_LOCALES],
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -42,7 +43,7 @@ export function buildWebPageJsonLd(params: {
   name: string;
   description: string;
   path: string;
-  inLanguage?: "en" | "hi";
+  inLanguage?: AppLocale;
 }) {
   return {
     "@context": "https://schema.org",

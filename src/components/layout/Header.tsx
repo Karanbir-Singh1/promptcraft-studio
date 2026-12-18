@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
-  Globe,
   Menu,
   Moon,
   Search,
@@ -15,6 +14,9 @@ import {
 import { siteConfig } from "@/config/site";
 import { BrandLogo } from "./BrandLogo";
 import { useTheme } from "./ThemeProvider";
+import { LanguageSelector } from "@/components/i18n/LanguageSelector";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { LANGUAGES } from "@/lib/i18n/config";
 import { CommandSearch, type ToolSearchItem } from "@/components/search/CommandSearch";
 import type { Locale } from "@/types/tool";
 
@@ -26,6 +28,7 @@ interface HeaderProps {
 export function Header({ searchTools, locale = "en" }: HeaderProps) {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const { locale: activeLocale, dict } = useLanguage();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
   const [openDropdown, setOpenDropdown] = useState<{
@@ -49,6 +52,8 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
   }, []);
 
   const promptLinks = searchTools.filter((t) => t.category === "prompt-tools");
+  const writingLinks = searchTools.filter((t) => t.category === "writing-tools");
+  const languageLinks = searchTools.filter((t) => t.category === "language-tools");
   const flowVeoLinks = searchTools.filter(
     (t) => t.category === "google-flow-veo-tools"
   );
@@ -59,8 +64,8 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
     .filter((t) => t.category === "youtube-social-tools")
     .slice(0, 8);
 
-  const isHindi = locale === "hi";
-  const alternateHome = isHindi ? "/" : "/hi";
+  const effectiveLocale = activeLocale ?? locale;
+  const homeHref = LANGUAGES[effectiveLocale]?.hubPath ?? "/";
 
   const navLinkClass = (active: boolean) =>
     `rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
@@ -74,7 +79,7 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-[#252B36]/80 dark:bg-[#050507]/75">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link
-            href={isHindi ? "/hi" : "/"}
+            href={homeHref}
             className="flex items-center gap-2.5 text-[#0b0f19] transition-opacity hover:opacity-90 dark:text-[#F5F5F7]"
           >
             <BrandLogo size="md" priority />
@@ -88,12 +93,70 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
             aria-label="Main navigation"
             className="hidden items-center gap-0.5 rounded-full border border-slate-200/90 bg-slate-100/70 px-1.5 py-1 backdrop-blur-md lg:flex dark:border-[#252B36] dark:bg-[#10141E]/80"
           >
-            <Link href="/" className={navLinkClass(pathname === "/")}>
-              Home
+            <Link href={homeHref} className={navLinkClass(pathname === homeHref)}>
+              {dict.nav.home}
             </Link>
             <Link href="/tools" className={navLinkClass(pathname === "/tools")}>
-              All Tools
+              {dict.nav.allTools}
             </Link>
+
+            {/* Writing & Language Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenDropdown({ path: pathname, menu: "writing" })}
+              onMouseLeave={() => setOpenDropdown(null)}
+            >
+              <Link
+                href="/category/writing-tools"
+                className={`flex items-center gap-1 ${navLinkClass(
+                  pathname.startsWith("/category/writing-tools") ||
+                    pathname.startsWith("/category/language-tools")
+                )}`}
+              >
+                {dict.nav.writingLanguage}
+                <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+              </Link>
+              {activeDropdown === "writing" && (
+                <div className="absolute left-0 top-full pt-2">
+                  <div className="grid w-[32rem] grid-cols-2 gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-2xl backdrop-blur-xl dark:border-[#252B36] dark:bg-[#10141E]/95">
+                    <div>
+                      <Link
+                        href="/category/writing-tools"
+                        className="mb-1.5 block px-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#a68242] dark:text-[#C9A96E]"
+                      >
+                        Writing Tools
+                      </Link>
+                      {writingLinks.map((t) => (
+                        <Link
+                          key={t.id}
+                          href={t.canonicalUrl}
+                          className="block rounded-xl px-2.5 py-1.5 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#0b0f19] dark:text-[#9CA3AF] dark:hover:bg-[#151B26] dark:hover:text-[#F5F5F7]"
+                        >
+                          {t.shortName}
+                        </Link>
+                      ))}
+                    </div>
+                    <div>
+                      <Link
+                        href="/category/language-tools"
+                        className="mb-1.5 block px-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]"
+                      >
+                        Language &amp; Translation
+                      </Link>
+                      {languageLinks.map((t) => (
+                        <Link
+                          key={t.id}
+                          href={t.canonicalUrl}
+                          className="block rounded-xl px-2.5 py-1.5 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#0b0f19] dark:text-[#9CA3AF] dark:hover:bg-[#151B26] dark:hover:text-[#F5F5F7]"
+                        >
+                          {t.shortName}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* Prompt Tools Dropdown */}
             <div
@@ -101,6 +164,18 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
               onMouseEnter={() => setOpenDropdown({ path: pathname, menu: "prompt" })}
               onMouseLeave={() => setOpenDropdown(null)}
             >
+              <Link
+                href="/category/writing-tools"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
+              >
+                Writing Tools
+              </Link>
+              <Link
+                href="/category/language-tools"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
+              >
+                Language Tools
+              </Link>
               <Link
                 href="/category/prompt-tools"
                 className={`flex items-center gap-1 ${navLinkClass(
@@ -249,14 +324,7 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
               </kbd>
             </button>
 
-            <Link
-              href={alternateHome}
-              title={isHindi ? "Switch to English" : "हिंदी टूल्स (Hindi)"}
-              className="flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E]/90 dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/50"
-            >
-              <Globe className="h-3.5 w-3.5 text-[#a68242] dark:text-[#C9A96E]" />
-              <span>{isHindi ? "EN" : "हिंदी"}</span>
-            </Link>
+            <LanguageSelector />
 
             <button
               type="button"
@@ -307,6 +375,18 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
                 className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
               >
                 All Tools
+              </Link>
+              <Link
+                href="/category/writing-tools"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
+              >
+                Writing Tools
+              </Link>
+              <Link
+                href="/category/language-tools"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
+              >
+                Language Tools
               </Link>
               <Link
                 href="/category/prompt-tools"

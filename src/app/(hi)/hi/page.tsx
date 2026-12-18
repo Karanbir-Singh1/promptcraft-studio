@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { getAllHubHreflangMap } from "@/lib/i18n/config";
 import { getCategoryBySlug } from "@/config/categories";
 import { getPublishedTools } from "@/data/tools";
 import { getAllGuides } from "@/data/guides";
@@ -16,7 +18,7 @@ export const metadata = buildPageMetadata({
   description: hindiCategory.seoDescription,
   canonicalPath: "/hi",
   locale: "hi",
-  alternateLocalePath: "/",
+  languagesOverride: getAllHubHreflangMap(siteConfig.siteUrl),
 });
 
 export default function HindiHubPage() {

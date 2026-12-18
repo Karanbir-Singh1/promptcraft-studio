@@ -9,12 +9,12 @@ import { getAllGuides } from "@/data/guides";
 import { SEO_KEYWORD_MAP } from "@/config/seo-keywords";
 
 describe("Tool Registry & Guide Integrity", () => {
-  it("contains 39 published tools and 6 gated Phase 2/3 tools", () => {
+  it("contains 61 published tools and 6 gated Phase 2/3 tools", () => {
     const published = getPublishedTools();
     const gated = getGatedTools();
-    expect(published.length).toBe(39);
+    expect(published.length).toBe(61);
     expect(gated.length).toBe(6);
-    expect(ALL_TOOLS.length).toBe(45);
+    expect(ALL_TOOLS.length).toBe(67);
   });
 
   it("ensures every tool has a unique ID and unique canonicalUrl", () => {

@@ -3,6 +3,7 @@ import "@/app/globals.css";
 import { siteConfig } from "@/config/site";
 import { fontClassNames } from "@/lib/fonts";
 import { ThemeInitScript, ThemeProvider } from "@/components/layout/ThemeProvider";
+import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
@@ -65,6 +66,7 @@ export default function EnglishRootLayout({
       <body className="flex min-h-full flex-col bg-[#f8f9fc] text-[#0b0f19] selection:bg-[#C9A96E]/30 selection:text-white dark:bg-[#050507] dark:text-[#F5F5F7]">
         <ShellAnalyticsAndAdScripts />
         <ThemeProvider>
+          <LanguageProvider initialLocale="en">
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#C9A96E] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#050507]"
@@ -77,6 +79,7 @@ export default function EnglishRootLayout({
           </main>
           <Footer />
           <ConsentBanner />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -4,6 +4,7 @@ import { FLOW_VEO_TOOLS } from "./flow-veo-tools";
 import { VIDEO_TOOLS } from "./video-tools";
 import { YOUTUBE_SOCIAL_TOOLS } from "./youtube-social-tools";
 import { HINDI_TOOLS } from "./hindi-tools";
+import { MULTILINGUAL_TOOLS } from "./multilingual-tools";
 
 export const ALL_TOOLS: ToolDefinition[] = [
   ...PROMPT_TOOLS,
@@ -11,6 +12,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
   ...VIDEO_TOOLS,
   ...YOUTUBE_SOCIAL_TOOLS,
   ...HINDI_TOOLS,
+  ...MULTILINGUAL_TOOLS,
 ];
 
 export function getPublishedTools(locale?: Locale): ToolDefinition[] {

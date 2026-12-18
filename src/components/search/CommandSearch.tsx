@@ -27,9 +27,11 @@ interface CommandSearchProps {
 const CATEGORY_FILTERS: Array<{ value: "all" | CategorySlug; label: string }> = [
   { value: "all", label: "All" },
   { value: "prompt-tools", label: "Prompt" },
+  { value: "writing-tools", label: "Writing" },
+  { value: "language-tools", label: "Language" },
   { value: "google-flow-veo-tools", label: "Flow & Veo" },
   { value: "video-production-tools", label: "Video" },
-  { value: "youtube-social-tools", label: "YouTube" },
+  { value: "youtube-social-tools", label: "YouTube & SEO" },
   { value: "hindi-creator-tools", label: "Hindi / Hinglish" },
 ];
 

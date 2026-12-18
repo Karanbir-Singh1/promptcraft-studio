@@ -6,10 +6,12 @@ import {
   Film,
   HelpCircle,
   Languages,
+  PenTool,
   Sparkles,
   Video,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { getAllHubHreflangMap } from "@/lib/i18n/config";
 import { CATEGORIES } from "@/config/categories";
 import {
   getFeaturedToolsByCategory,
@@ -30,11 +32,12 @@ export const metadata = buildPageMetadata({
     "Create better prompts, video scripts, cinematic scenes, thumbnails and YouTube content with practical AI-powered creator tools in English and Hindi.",
   canonicalPath: "/",
   locale: "en",
-  alternateLocalePath: "/hi",
+  languagesOverride: getAllHubHreflangMap(siteConfig.siteUrl),
 });
 
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   Sparkles,
+  PenTool,
   Clapperboard,
   Film,
   Youtube: Video,

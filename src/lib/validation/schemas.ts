@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { SUPPORTED_LOCALES } from "@/lib/i18n/config";
 
 export const generateRequestSchema = z.object({
   toolId: z.string().min(2).max(100),
   mode: z.enum(["template", "ai"]).default("template"),
-  locale: z.enum(["en", "hi"]).default("en"),
+  locale: z.enum(SUPPORTED_LOCALES).default("en"),
   inputs: z.record(
     z.string().min(1).max(64),
     z.union([z.string().max(5000), z.boolean()])

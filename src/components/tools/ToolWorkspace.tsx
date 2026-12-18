@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { LANGUAGES } from "@/lib/i18n/config";
 import {
   Bookmark,
   Check,
@@ -61,9 +63,26 @@ function getStorageServerSnapshot(): string {
 
 export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
   const isHindi = tool.locale === "hi";
+  const { locale: activeSiteLocale } = useLanguage();
   const [inputs, setInputs] = useState<Record<string, string | boolean>>(() =>
     buildInitialValues(tool)
   );
+
+  // Sync outputLanguage / targetLanguage field when user switches site language via Globe selector
+  useEffect(() => {
+    const langMeta = LANGUAGES[activeSiteLocale];
+    if (!langMeta) return;
+    const hasOutputLang = tool.fields.some((f) => f.name === "outputLanguage");
+    const hasTargetLang = tool.fields.some((f) => f.name === "targetLanguage");
+    if (!hasOutputLang && !hasTargetLang) return;
+    setInputs((prev) => ({
+      ...prev,
+      ...(hasOutputLang ? { outputLanguage: langMeta.englishName } : {}),
+      ...(hasTargetLang && activeSiteLocale !== "en"
+        ? { targetLanguage: langMeta.englishName }
+        : {}),
+    }));
+  }, [activeSiteLocale, tool.fields]);
   const [mode, setMode] = useState<"template" | "ai">("template");
   const [output, setOutput] = useState("");
   const [isEditing, setIsEditing] = useState(false);

@@ -2,6 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site";
+import {
+  DYNAMIC_HUB_LOCALES,
+  getLocaleDir,
+  SUPPORTED_LOCALES,
+} from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { buildMultilingualToolOutput, detectLanguageDeterministic } from "@/lib/ai/templates/multilingual-builders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildGuideArticleJsonLd,
@@ -120,8 +127,17 @@ describe("Technical SEO, Hreflang, JSON-LD & Sitemap", () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
 
-    expect(urls.length).toBe(71);
+    // 71 original + 12 localized hubs + 2 new categories + 22 new multilingual tools = 107
+    expect(urls.length).toBe(107);
     expect(new Set(urls).size).toBe(urls.length);
+
+    for (const loc of DYNAMIC_HUB_LOCALES) {
+      expect(urls).toContain(`${PRODUCTION_ORIGIN}/${loc}`);
+    }
+    expect(urls).toContain(`${PRODUCTION_ORIGIN}/category/writing-tools`);
+    expect(urls).toContain(`${PRODUCTION_ORIGIN}/category/language-tools`);
+    expect(urls).toContain(`${PRODUCTION_ORIGIN}/tools/language-translator`);
+    expect(urls).toContain(`${PRODUCTION_ORIGIN}/tools/chatgpt-prompt-generator`);
 
     for (const entry of entries) {
       expect(entry.url.startsWith(`${PRODUCTION_ORIGIN}/`)).toBe(true);
@@ -166,5 +182,32 @@ describe("Technical SEO, Hreflang, JSON-LD & Sitemap", () => {
     );
     expect(siteConfig.ads.publisherId).toBe("ca-pub-3256696272897164");
     expect(siteConfig.ads.enabled).toBe(false);
+  });
+
+  it("supports all 14 international languages with RTL Arabic and functional multilingual tools", () => {
+    expect(SUPPORTED_LOCALES.length).toBe(14);
+    expect(getLocaleDir("ar")).toBe("rtl");
+    expect(getLocaleDir("en")).toBe("ltr");
+    for (const loc of SUPPORTED_LOCALES) {
+      const dict = getDictionary(loc);
+      expect(dict.hub.h1.length).toBeGreaterThan(5);
+    }
+
+    expect(detectLanguageDeterministic("مرحبا بكم في المنصة").code).toBe("ar");
+    expect(detectLanguageDeterministic("नमस्ते क्रिएटर टूल्स").code).toBe("hi");
+    expect(detectLanguageDeterministic("ਪੰਜਾਬੀ ਵਿੱਚ ਮੁਫ਼ਤ ਟੂਲ").code).toBe("pa");
+    expect(detectLanguageDeterministic("Herramientas gratuitas para creadores en español").code).toBe("es");
+
+    const translit = buildMultilingualToolOutput("transliteration-tool", {
+      sourceText: "नमस्ते",
+      scriptDirection: "Devanagari (Hindi) to Latin",
+    });
+    expect(translit.toLowerCase()).toContain("namaste");
+
+    const claude = buildMultilingualToolOutput("claude-prompt-generator", {
+      task: "Edit technical draft",
+      outputLanguage: "German",
+    });
+    expect(claude).toContain("<output_language>German</output_language>");
   });
 });
