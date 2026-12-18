@@ -4,39 +4,53 @@
 
 @theme inline {
   --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-background: var(--bg-page);
   --color-foreground: var(--text-primary);
-  --color-surface: var(--bg-surface);
-  --color-surface-muted: var(--bg-muted);
+  --color-surface: var(--bg-card);
+  --color-surface-muted: var(--bg-secondary);
   --color-border: var(--border-subtle);
 }
 
+/* Light mode (refined editorial counterpart when user toggles light theme) */
 :root {
-  --bg-page: #ffffff;
-  --bg-surface: #f8fafc;
-  --bg-muted: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
+  --bg-page: #f8f9fc;
+  --bg-secondary: #f1f4f9;
+  --bg-card: #ffffff;
+  --bg-elevated: #f3f6fb;
+  --bg-navy: #101828;
+  --text-primary: #0b0f19;
+  --text-secondary: #4b5563;
   --border-subtle: #e2e8f0;
-  --accent-primary: #4f46e5;
-  --accent-secondary: #7c3aed;
+  --accent-gold: #a68242;
+  --accent-amber: #d97706;
+  --accent-blue: #2563eb;
 }
 
+/* Primary CosmooQ-inspired luxury dark palette */
 .dark {
-  --bg-page: #0b1120;
-  --bg-surface: #111827;
-  --bg-muted: #1e293b;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --border-subtle: #1e293b;
-  --accent-primary: #6366f1;
-  --accent-secondary: #8b5cf6;
+  --bg-page: #050507;
+  --bg-secondary: #0a0e17;
+  --bg-card: #10141e;
+  --bg-elevated: #151b26;
+  --bg-navy: #101828;
+  --text-primary: #f5f5f7;
+  --text-secondary: #9ca3af;
+  --border-subtle: #252b36;
+  --accent-gold: #c9a96e;
+  --accent-amber: #f59e0b;
+  --accent-blue: #2563eb;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html:not(.dark) {
+  color-scheme: light;
 }
 
 body {
@@ -45,6 +59,169 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+/* CosmooQ-inspired signature dual-tone glass CTA button */
+.cosmo-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(21, 27, 38, 0.94) 0%, rgba(10, 14, 23, 0.98) 100%);
+  color: #f5f5f7;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    -10px 0 28px -8px rgba(245, 158, 11, 0.42),
+    10px 0 28px -8px rgba(37, 99, 235, 0.45),
+    0 12px 30px -12px rgba(0, 0, 0, 0.85);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.cosmo-btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.78) 0%, rgba(201, 169, 110, 0.45) 45%, rgba(37, 99, 235, 0.85) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.cosmo-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    -12px 0 34px -6px rgba(245, 158, 11, 0.58),
+    12px 0 34px -6px rgba(37, 99, 235, 0.62),
+    0 16px 36px -12px rgba(0, 0, 0, 0.9);
+}
+
+/* Champagne gold primary action button (workspaces / forms) */
+.cosmo-btn-gold {
+  background: linear-gradient(135deg, #d6b87f 0%, #c9a96e 55%, #b59254 100%);
+  color: #050507;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 24px -10px rgba(201, 169, 110, 0.5);
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.cosmo-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 28px -8px rgba(201, 169, 110, 0.65);
+}
+
+/* Refined dark glass surface card */
+.cosmo-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 240ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms ease, background-color 240ms ease;
+}
+
+.dark .cosmo-card {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0) 48%);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.85);
+}
+
+.cosmo-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(201, 169, 110, 0.42);
+}
+
+.dark .cosmo-card-hover:hover {
+  background-color: #151b26;
+  box-shadow:
+    0 18px 40px -20px rgba(0, 0, 0, 0.92),
+    -8px 0 28px -18px rgba(245, 158, 11, 0.22),
+    8px 0 28px -18px rgba(37, 99, 235, 0.25);
+}
+
+/* Subtle celestial horizon divider */
+.cosmo-horizon-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 169, 110, 0.35) 28%,
+    rgba(37, 43, 54, 0.85) 50%,
+    rgba(37, 99, 235, 0.38) 72%,
+    transparent 100%
+  );
+}
+
+/* Atmospheric animations (calm, lightweight, GPU-composited) */
+@keyframes cosmo-aurora-breathe {
+  0% {
+    opacity: 0.82;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-6px);
+  }
+}
+
+@keyframes cosmo-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cosmo-aurora {
+  animation: cosmo-aurora-breathe 14s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.cosmo-fade-up {
+  animation: cosmo-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cosmo-fade-up-delay-1 {
+  animation: cosmo-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.cosmo-fade-up-delay-2 {
+  animation: cosmo-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cosmo-aurora,
+  .cosmo-fade-up,
+  .cosmo-fade-up-delay-1,
+  .cosmo-fade-up-delay-2 {
+    animation: none !important;
+  }
+  .cosmo-btn-primary,
+  .cosmo-btn-gold,
+  .cosmo-card {
+    transition: none !important;
+  }
 }
 
 /* Subtle custom scrollbars for code/output areas */
@@ -56,9 +233,9 @@ body {
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(156, 163, 175, 0.28);
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.55);
+  background: rgba(201, 169, 110, 0.5);
 }

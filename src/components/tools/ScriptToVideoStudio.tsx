@@ -184,17 +184,17 @@ export function ScriptToVideoStudio({ tool }: { tool: ToolDefinition }) {
   return (
     <section
       aria-label="Script-to-Video Scene Studio"
-      className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/75"
+      className="cosmo-card overflow-hidden rounded-2xl"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-6 dark:border-slate-800">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-3 sm:px-6 dark:border-[#252B36] dark:bg-[#0A0E17]/90">
+        <div className="inline-flex rounded-full border border-slate-200 bg-white p-0.5 dark:border-[#252B36] dark:bg-[#10141E]">
           <button
             type="button"
             onClick={() => setMode("template")}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
               mode === "template"
-                ? "bg-white text-slate-900 shadow-2xs dark:bg-slate-900 dark:text-white"
-                : "text-slate-600 dark:text-slate-400"
+                ? "bg-slate-900 text-white shadow-2xs dark:bg-[#151B26] dark:text-[#F5F5F7]"
+                : "text-slate-600 dark:text-[#9CA3AF]"
             }`}
           >
             Instant Scene Split
@@ -202,10 +202,10 @@ export function ScriptToVideoStudio({ tool }: { tool: ToolDefinition }) {
           <button
             type="button"
             onClick={() => setMode("ai")}
-            className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium ${
+            className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
               mode === "ai"
-                ? "bg-indigo-600 text-white"
-                : "text-slate-600 dark:text-slate-400"
+                ? "bg-[#C9A96E] text-[#050507]"
+                : "text-slate-600 dark:text-[#9CA3AF]"
             }`}
           >
             <Sparkles className="h-3 w-3" />
@@ -216,13 +216,13 @@ export function ScriptToVideoStudio({ tool }: { tool: ToolDefinition }) {
         <button
           type="button"
           onClick={handleLoadExample}
-          className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#C9A96E]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:bg-[#151B26]"
         >
           Load Example Script
         </button>
       </div>
 
-      <div className="grid divide-y divide-slate-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800">
+      <div className="grid divide-y divide-slate-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-[#252B36]">
         {/* Input Controls */}
         <div className="space-y-4 p-4 sm:p-6 lg:col-span-4">
           <div>
@@ -242,7 +242,7 @@ export function ScriptToVideoStudio({ tool }: { tool: ToolDefinition }) {
                 if (error) setError(null);
               }}
               placeholder="Paste paragraphs or distinct narrative beats separated by blank lines..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-[#0b0f19] placeholder-slate-400 focus:border-[#C9A96E] focus:bg-white focus:outline-none dark:border-[#252B36] dark:bg-[#0A0E17] dark:text-[#F5F5F7]"
             />
           </div>
 
@@ -318,7 +318,7 @@ export function ScriptToVideoStudio({ tool }: { tool: ToolDefinition }) {
               type="button"
               onClick={() => handleGenerate()}
               disabled={isLoading}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="cosmo-btn-gold inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
             >
               {isLoading ? (
                 <>
@@ -389,7 +389,7 @@ export function ScriptToVideoStudio({ tool }: { tool: ToolDefinition }) {
                     );
                     trackCreatorEvent("output_downloaded", { tool_id: tool.id, format: "json" });
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700"
+                  className="cosmo-btn-gold inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
                 >
                   <Download className="h-3.5 w-3.5" />
                   JSON
@@ -421,7 +421,7 @@ export function ScriptToVideoStudio({ tool }: { tool: ToolDefinition }) {
                   className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-950/50"
                 >
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#a68242] dark:text-[#C9A96E]">
                       Scene {scene.sceneNumber}
                     </span>
                     <div className="flex items-center gap-1">

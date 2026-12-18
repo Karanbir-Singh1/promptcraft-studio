@@ -52,7 +52,7 @@ export default function HindiRootLayout({
   const searchTools = getSerializedSearchTools();
 
   return (
-    <html lang="hi" className={`${fontClassNames} h-full`} suppressHydrationWarning>
+    <html lang="hi" className={`dark ${fontClassNames} h-full`} suppressHydrationWarning>
       <head>
         <ThemeInitScript />
         <ConsentModeInitScript />
@@ -62,12 +62,12 @@ export default function HindiRootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="flex min-h-full flex-col bg-white text-slate-900 dark:bg-[#0b1120] dark:text-slate-100">
+      <body className="flex min-h-full flex-col bg-[#f8f9fc] text-[#0b0f19] selection:bg-[#C9A96E]/30 selection:text-white dark:bg-[#050507] dark:text-[#F5F5F7]">
         <ShellAnalyticsAndAdScripts />
         <ThemeProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#C9A96E] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#050507]"
           >
             मुख्य सामग्री पर जाएं
           </a>

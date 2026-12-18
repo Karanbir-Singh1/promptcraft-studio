@@ -41,12 +41,12 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
       <Breadcrumbs items={breadcrumbs} />
 
       {/* Page Header */}
-      <header className="mb-6 max-w-4xl">
+      <header className="mb-8 max-w-4xl">
         <div className="flex flex-wrap items-center gap-2">
           {category && (
             <Link
               href={category.canonicalUrl}
-              className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300"
+              className="rounded-full border border-[#C9A96E]/35 bg-[#C9A96E]/10 px-3 py-1 text-xs font-semibold text-[#a68242] transition-colors hover:bg-[#C9A96E]/20 dark:text-[#C9A96E]"
             >
               {category.name}
             </Link>
@@ -54,23 +54,23 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
           {tool.alternateLocaleUrl && (
             <Link
               href={tool.alternateLocaleUrl}
-              className="rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
+              className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-[#C9A96E]/50 hover:text-[#a68242] dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#9CA3AF] dark:hover:text-[#F5F5F7]"
             >
               {isHindi ? "Open English Version" : "हिंदी संस्करण देखें"}
             </Link>
           )}
         </div>
 
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#0b0f19] sm:text-4xl dark:text-[#F5F5F7]">
           {tool.h1}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
           {tool.description}
         </p>
 
         {tool.disclaimer && (
-          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" />
+          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#9CA3AF]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A96E]" />
             <span>{tool.disclaimer}</span>
           </div>
         )}
@@ -106,15 +106,15 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
                 {tool.examples.map((ex) => (
                   <div
                     key={ex.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60"
+                    className="cosmo-card rounded-2xl p-5"
                   >
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <h3 className="text-sm font-semibold text-[#0b0f19] dark:text-[#F5F5F7]">
                       {ex.title}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-xs text-slate-500 dark:text-[#9CA3AF]">
                       {ex.summary}
                     </p>
-                    <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">
+                    <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs leading-relaxed text-slate-800 dark:border-[#252B36] dark:bg-[#050507] dark:text-[#E5E7EB]">
                       {ex.sampleOutput}
                     </pre>
                   </div>
@@ -136,9 +136,9 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
                 {tool.howToUse.map((step, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300"
+                    className="cosmo-card flex items-start gap-3 rounded-xl px-4 py-3 text-sm text-slate-700 dark:text-[#D1D5DB]"
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#C9A96E]/35 bg-[#C9A96E]/10 text-xs font-bold text-[#a68242] dark:text-[#C9A96E]">
                       {i + 1}
                     </span>
                     <span>{step}</span>
@@ -161,12 +161,12 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
                 {tool.settingsGuide.map((s) => (
                   <div
                     key={s.name}
-                    className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60"
+                    className="cosmo-card rounded-xl p-4"
                   >
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <h3 className="text-sm font-semibold text-[#0b0f19] dark:text-[#F5F5F7]">
                       {s.name}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
                       {s.description}
                     </p>
                   </div>
@@ -178,12 +178,12 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
           {/* Use Cases & Limitations */}
           <div className="grid gap-6 sm:grid-cols-2">
             {tool.useCases.length > 0 && (
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
-                <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <section className="cosmo-card rounded-2xl p-5">
+                <h2 className="flex items-center gap-2 text-base font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                   {isHindi ? "प्रमुख उपयोग" : "Practical Use Cases"}
                 </h2>
-                <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-[#9CA3AF]">
                   {tool.useCases.map((uc, idx) => (
                     <li key={idx} className="leading-relaxed">
                       • {uc}
@@ -194,12 +194,12 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
             )}
 
             {tool.limitations.length > 0 && (
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
-                <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-                  <AlertCircle className="h-4 w-4 text-amber-500" />
+              <section className="cosmo-card rounded-2xl p-5">
+                <h2 className="flex items-center gap-2 text-base font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
+                  <AlertCircle className="h-4 w-4 text-[#F59E0B]" />
                   {isHindi ? "सीमाएं और सावधानियां" : "Known Limitations"}
                 </h2>
-                <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-[#9CA3AF]">
                   {tool.limitations.map((lim, idx) => (
                     <li key={idx} className="leading-relaxed">
                       • {lim}
@@ -217,7 +217,7 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
                 id="faq-heading"
                 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white"
               >
-                <HelpCircle className="h-5 w-5 text-indigo-500" />
+                <HelpCircle className="h-5 w-5 text-[#C9A96E]" />
                 {isHindi ? "अक्सर पूछे जाने वाले प्रश्न (FAQ)" : "Frequently Asked Questions"}
               </h2>
               <div className="mt-4 space-y-3">
@@ -225,12 +225,12 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
                   <details
                     key={idx}
                     open={idx === 0}
-                    className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60"
+                    className="cosmo-card rounded-xl p-4"
                   >
-                    <summary className="cursor-pointer text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <summary className="cursor-pointer text-sm font-semibold text-[#0b0f19] dark:text-[#F5F5F7]">
                       {faq.question}
                     </summary>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
                       {faq.answer}
                     </p>
                   </details>
@@ -243,9 +243,9 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
         {/* Right Sidebar: Related Guides & Quick Links */}
         <aside className="space-y-6 lg:col-span-4">
           {relatedGuides.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
-              <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-                <BookOpen className="h-4 w-4 text-indigo-500" />
+            <div className="cosmo-card rounded-2xl p-5">
+              <h2 className="flex items-center gap-2 text-base font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
+                <BookOpen className="h-4 w-4 text-[#C9A96E]" />
                 {isHindi ? "संबंधित गाइड्स" : "Recommended Guides"}
               </h2>
               <ul className="mt-3 space-y-3">
@@ -253,12 +253,12 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
                   <li key={guide.slug}>
                     <Link
                       href={`/guides/${guide.slug}`}
-                      className="group block rounded-xl border border-slate-100 p-3 hover:border-indigo-200 hover:bg-indigo-50/40 dark:border-slate-800 dark:hover:border-indigo-800 dark:hover:bg-slate-800/40"
+                      className="group block rounded-xl border border-slate-100 p-3 transition-colors hover:border-[#C9A96E]/45 hover:bg-slate-50 dark:border-[#252B36] dark:hover:bg-[#151B26]"
                     >
-                      <div className="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-slate-100 dark:group-hover:text-indigo-400">
+                      <div className="text-sm font-semibold text-[#0b0f19] transition-colors group-hover:text-[#a68242] dark:text-[#F5F5F7] dark:group-hover:text-[#C9A96E]">
                         {guide.title}
                       </div>
-                      <p className="mt-1 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-1 line-clamp-2 text-xs text-slate-500 dark:text-[#9CA3AF]">
                         {guide.excerpt}
                       </p>
                     </Link>
@@ -268,8 +268,8 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
             </div>
           )}
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-400">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-200">
+          <div className="cosmo-card rounded-2xl p-5 text-xs leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
+            <h3 className="text-sm font-semibold text-[#0b0f19] dark:text-[#F5F5F7]">
               {isHindi ? "प्राइवेसी और सुरक्षा" : "Privacy & Safety"}
             </h3>
             <p className="mt-2">
@@ -283,8 +283,8 @@ export function ToolPageTemplate({ tool }: { tool: ToolDefinition }) {
 
       {/* Related Tools */}
       {relatedTools.length > 0 && (
-        <section className="mt-14 border-t border-slate-200 pt-10 dark:border-slate-800">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <section className="mt-14 border-t border-slate-200 pt-10 dark:border-[#252B36]">
+          <h2 className="text-xl font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
             {isHindi ? "अन्य उपयोगी क्रिएटर टूल्स" : "Related Creator Tools"}
           </h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

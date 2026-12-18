@@ -37,7 +37,7 @@ export default function AllToolsPage() {
             <a
               key={cat.slug}
               href={`#${cat.slug}`}
-              className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+              className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#C9A96E]/60 hover:text-[#a68242] dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#9CA3AF] dark:hover:text-[#F5F5F7]"
             >
               {cat.shortName}
             </a>
@@ -50,18 +50,18 @@ export default function AllToolsPage() {
           const tools = getToolsByCategory(category.slug);
           return (
             <section key={category.slug} id={category.slug} className="scroll-mt-24">
-              <div className="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+              <div className="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-3 dark:border-[#252B36]">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                  <h2 className="text-xl font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
                     {category.name}
                   </h2>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                  <p className="mt-1 text-sm text-slate-600 dark:text-[#9CA3AF]">
                     {category.description}
                   </p>
                 </div>
                 <Link
                   href={category.canonicalUrl}
-                  className="text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+                  className="text-xs font-semibold text-[#a68242] hover:underline dark:text-[#C9A96E]"
                 >
                   Open category hub →
                 </Link>

@@ -185,16 +185,16 @@ export function ImageToPromptWorkspace({ tool }: { tool: ToolDefinition }) {
   return (
     <section
       aria-label="Image to Prompt Workspace"
-      className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/75"
+      className="cosmo-card overflow-hidden rounded-2xl"
     >
-      <div className="grid divide-y divide-slate-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800">
+      <div className="grid divide-y divide-slate-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-[#252B36]">
         <div className="space-y-4 p-4 sm:p-6 lg:col-span-5">
           <div>
             <label
               htmlFor="img-upload-input"
-              className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 p-6 text-center transition-colors hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950/40"
+              className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 p-6 text-center transition-colors hover:border-[#C9A96E] dark:border-[#252B36] dark:bg-[#0A0E17]"
             >
-              <Upload className="h-6 w-6 text-indigo-500" />
+              <Upload className="h-6 w-6 text-[#C9A96E]" />
               <span className="mt-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
                 {file ? file.name : "Choose JPG, PNG, or WebP (max 4 MB)"}
               </span>
@@ -286,7 +286,7 @@ export function ImageToPromptWorkspace({ tool }: { tool: ToolDefinition }) {
                 setHasPermission(e.target.checked);
                 if (error) setError(null);
               }}
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#C9A96E]"
             />
             <span>
               I confirm that I own or have explicit permission to analyze this image and that it contains no non-consensual likenesses or private sensitive data.
@@ -307,7 +307,7 @@ export function ImageToPromptWorkspace({ tool }: { tool: ToolDefinition }) {
               type="button"
               onClick={handleAnalyze}
               disabled={isLoading}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="cosmo-btn-gold inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
             >
               {isLoading ? (
                 <>
@@ -366,8 +366,8 @@ export function ImageToPromptWorkspace({ tool }: { tool: ToolDefinition }) {
           )}
 
           {!output ? (
-            <div className="flex min-h-[300px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-6 text-center dark:border-slate-700 dark:bg-slate-950/30">
-              <ImageIcon className="h-7 w-7 text-indigo-500/70" />
+            <div className="flex min-h-[300px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-6 text-center dark:border-[#252B36] dark:bg-[#050507]/70">
+              <ImageIcon className="h-7 w-7 text-[#C9A96E]" />
               <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-300">
                 Upload a permitted JPG, PNG, or WebP image to generate a prompt.
               </p>

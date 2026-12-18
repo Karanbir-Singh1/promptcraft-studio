@@ -39,23 +39,23 @@ export default function GuidesIndexPage() {
             <Link
               key={guide.slug}
               href={`/guides/${guide.slug}`}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70"
+              className="cosmo-card cosmo-card-hover group flex flex-col justify-between rounded-2xl p-6"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+                <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-[#9CA3AF]">
+                  <span className="font-semibold text-[#a68242] dark:text-[#C9A96E]">
                     {cat?.shortName ?? "Guide"}
                   </span>
                   <span>{guide.readingTimeMinutes} min read</span>
                 </div>
-                <h2 className="mt-2.5 text-lg font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                <h2 className="mt-2.5 text-lg font-bold text-[#0b0f19] transition-colors group-hover:text-[#a68242] dark:text-[#F5F5F7] dark:group-hover:text-[#C9A96E]">
                   {guide.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
                   {guide.excerpt}
                 </p>
               </div>
-              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-[#252B36] dark:text-[#9CA3AF]">
                 <span>{guide.author.name}</span>
                 <span>Updated {guide.updatedAt}</span>
               </div>

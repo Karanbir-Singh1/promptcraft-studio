@@ -99,14 +99,14 @@ export default async function GuideArticlePage({ params }: GuideRouteProps) {
               </p>
             ))}
             {section.bullets && (
-              <ul className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-300">
+              <ul className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-700 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#D1D5DB]">
                 {section.bullets.map((b, idx) => (
                   <li key={idx}>• {b}</li>
                 ))}
               </ul>
             )}
             {section.codeExample && (
-              <pre className="whitespace-pre-wrap rounded-2xl border border-slate-200 bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-100">
+              <pre className="whitespace-pre-wrap rounded-2xl border border-[#252B36] bg-[#050507] p-4 font-mono text-xs leading-relaxed text-[#E5E7EB]">
                 {section.codeExample}
               </pre>
             )}
@@ -132,14 +132,14 @@ export default async function GuideArticlePage({ params }: GuideRouteProps) {
       <AdSlot slotId={`guide-${guide.slug}`} format="horizontal" />
 
       {linkedTools.length > 0 && (
-        <section className="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
+        <section className="mt-12 border-t border-slate-200 pt-8 dark:border-[#252B36]">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-xl font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
               Try the Related Tools
             </h2>
             <Link
               href="/tools"
-              className="text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+              className="text-xs font-semibold text-[#a68242] hover:underline dark:text-[#C9A96E]"
             >
               All Tools →
             </Link>

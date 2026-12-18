@@ -38,7 +38,7 @@ export default function CookiePolicyPage() {
             href="https://adssettings.google.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-indigo-600 underline dark:text-indigo-400"
+            className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]"
           >
             Google Ads Settings
           </a>
@@ -50,7 +50,7 @@ export default function CookiePolicyPage() {
         <h2>4. Managing Your Choices</h2>
         <p>
           You can clear cookies and site storage anytime through your browser privacy controls, or write to us via{" "}
-          <Link href="/contact" className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          <Link href="/contact" className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]">
             Contact Us
           </Link>
           .

@@ -1,8 +1,20 @@
-import { Inter, JetBrains_Mono, Noto_Sans_Devanagari } from "next/font/google";
+import {
+  Inter,
+  JetBrains_Mono,
+  Noto_Sans_Devanagari,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 
 export const interFont = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+export const plusJakartaFont = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -19,4 +31,4 @@ export const jetbrainsMonoFont = JetBrains_Mono({
   display: "swap",
 });
 
-export const fontClassNames = `${interFont.variable} ${devanagariFont.variable} ${jetbrainsMonoFont.variable}`;
+export const fontClassNames = `${interFont.variable} ${plusJakartaFont.variable} ${devanagariFont.variable} ${jetbrainsMonoFont.variable}`;

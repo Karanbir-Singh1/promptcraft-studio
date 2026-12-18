@@ -62,13 +62,20 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
   const isHindi = locale === "hi";
   const alternateHome = isHindi ? "/" : "/hi";
 
+  const navLinkClass = (active: boolean) =>
+    `rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+      active
+        ? "bg-slate-900/5 text-[#0b0f19] dark:bg-white/10 dark:text-[#F5F5F7]"
+        : "text-slate-600 hover:bg-slate-900/5 hover:text-[#0b0f19] dark:text-[#9CA3AF] dark:hover:bg-white/[0.06] dark:hover:text-[#F5F5F7]"
+    }`;
+
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0b1120]/90">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-[#252B36]/80 dark:bg-[#050507]/75">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link
             href={isHindi ? "/hi" : "/"}
-            className="flex items-center gap-2.5 text-slate-900 dark:text-white"
+            className="flex items-center gap-2.5 text-[#0b0f19] transition-opacity hover:opacity-90 dark:text-[#F5F5F7]"
           >
             <BrandLogo size="md" priority />
             <span className="text-base font-bold tracking-tight">
@@ -76,21 +83,15 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* CosmooQ-inspired floating glass pill navigation */}
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-slate-200/90 bg-slate-100/70 px-1.5 py-1 backdrop-blur-md lg:flex dark:border-[#252B36] dark:bg-[#10141E]/80"
           >
-            <Link
-              href="/"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-            >
+            <Link href="/" className={navLinkClass(pathname === "/")}>
               Home
             </Link>
-            <Link
-              href="/tools"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-            >
+            <Link href="/tools" className={navLinkClass(pathname === "/tools")}>
               All Tools
             </Link>
 
@@ -102,22 +103,26 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
             >
               <Link
                 href="/category/prompt-tools"
-                className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                className={`flex items-center gap-1 ${navLinkClass(
+                  pathname.startsWith("/category/prompt-tools")
+                )}`}
               >
                 Prompt Tools
                 <ChevronDown className="h-3.5 w-3.5 opacity-60" />
               </Link>
               {activeDropdown === "prompt" && (
-                <div className="absolute left-0 top-full w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-                  {promptLinks.map((t) => (
-                    <Link
-                      key={t.id}
-                      href={t.canonicalUrl}
-                      className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-indigo-300"
-                    >
-                      {t.name}
-                    </Link>
-                  ))}
+                <div className="absolute left-0 top-full pt-2">
+                  <div className="w-68 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-2xl backdrop-blur-xl dark:border-[#252B36] dark:bg-[#10141E]/95">
+                    {promptLinks.map((t) => (
+                      <Link
+                        key={t.id}
+                        href={t.canonicalUrl}
+                        className="block rounded-xl px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#0b0f19] dark:text-[#9CA3AF] dark:hover:bg-[#151B26] dark:hover:text-[#F5F5F7]"
+                      >
+                        {t.name}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -130,46 +135,51 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
             >
               <Link
                 href="/category/google-flow-veo-tools"
-                className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                className={`flex items-center gap-1 ${navLinkClass(
+                  pathname.startsWith("/category/google-flow-veo-tools") ||
+                    pathname.startsWith("/category/video-production-tools")
+                )}`}
               >
                 Video Tools
                 <ChevronDown className="h-3.5 w-3.5 opacity-60" />
               </Link>
               {activeDropdown === "video" && (
-                <div className="absolute left-0 top-full grid w-[32rem] grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-                  <div>
-                    <Link
-                      href="/category/google-flow-veo-tools"
-                      className="mb-1 block px-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400"
-                    >
-                      Google Flow &amp; Veo
-                    </Link>
-                    {flowVeoLinks.map((t) => (
+                <div className="absolute left-0 top-full pt-2">
+                  <div className="grid w-[32rem] grid-cols-2 gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-2xl backdrop-blur-xl dark:border-[#252B36] dark:bg-[#10141E]/95">
+                    <div>
                       <Link
-                        key={t.id}
-                        href={t.canonicalUrl}
-                        className="block rounded-lg px-2 py-1.5 text-sm text-slate-700 hover:bg-indigo-50 dark:text-slate-300 dark:hover:bg-slate-800"
+                        href="/category/google-flow-veo-tools"
+                        className="mb-1.5 block px-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#a68242] dark:text-[#C9A96E]"
                       >
-                        {t.shortName}
+                        Google Flow &amp; Veo
                       </Link>
-                    ))}
-                  </div>
-                  <div>
-                    <Link
-                      href="/category/video-production-tools"
-                      className="mb-1 block px-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400"
-                    >
-                      Video Production
-                    </Link>
-                    {videoLinks.map((t) => (
+                      {flowVeoLinks.map((t) => (
+                        <Link
+                          key={t.id}
+                          href={t.canonicalUrl}
+                          className="block rounded-xl px-2.5 py-1.5 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#0b0f19] dark:text-[#9CA3AF] dark:hover:bg-[#151B26] dark:hover:text-[#F5F5F7]"
+                        >
+                          {t.shortName}
+                        </Link>
+                      ))}
+                    </div>
+                    <div>
                       <Link
-                        key={t.id}
-                        href={t.canonicalUrl}
-                        className="block rounded-lg px-2 py-1.5 text-sm text-slate-700 hover:bg-indigo-50 dark:text-slate-300 dark:hover:bg-slate-800"
+                        href="/category/video-production-tools"
+                        className="mb-1.5 block px-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]"
                       >
-                        {t.shortName}
+                        Video Production
                       </Link>
-                    ))}
+                      {videoLinks.map((t) => (
+                        <Link
+                          key={t.id}
+                          href={t.canonicalUrl}
+                          className="block rounded-xl px-2.5 py-1.5 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#0b0f19] dark:text-[#9CA3AF] dark:hover:bg-[#151B26] dark:hover:text-[#F5F5F7]"
+                        >
+                          {t.shortName}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
@@ -183,48 +193,43 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
             >
               <Link
                 href="/category/youtube-social-tools"
-                className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                className={`flex items-center gap-1 ${navLinkClass(
+                  pathname.startsWith("/category/youtube-social-tools")
+                )}`}
               >
                 YouTube Tools
                 <ChevronDown className="h-3.5 w-3.5 opacity-60" />
               </Link>
               {activeDropdown === "youtube" && (
-                <div className="absolute left-0 top-full w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-                  {youtubeLinks.map((t) => (
+                <div className="absolute left-0 top-full pt-2">
+                  <div className="w-68 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-2xl backdrop-blur-xl dark:border-[#252B36] dark:bg-[#10141E]/95">
+                    {youtubeLinks.map((t) => (
+                      <Link
+                        key={t.id}
+                        href={t.canonicalUrl}
+                        className="block rounded-xl px-3 py-1.5 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#0b0f19] dark:text-[#9CA3AF] dark:hover:bg-[#151B26] dark:hover:text-[#F5F5F7]"
+                      >
+                        {t.shortName}
+                      </Link>
+                    ))}
                     <Link
-                      key={t.id}
-                      href={t.canonicalUrl}
-                      className="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-indigo-50 dark:text-slate-300 dark:hover:bg-slate-800"
+                      href="/category/youtube-social-tools"
+                      className="mt-1.5 block border-t border-slate-200 px-3 pt-2.5 pb-1 text-xs font-semibold text-[#a68242] hover:underline dark:border-[#252B36] dark:text-[#C9A96E]"
                     >
-                      {t.shortName}
+                      View all YouTube &amp; IG tools →
                     </Link>
-                  ))}
-                  <Link
-                    href="/category/youtube-social-tools"
-                    className="mt-1 block border-t border-slate-100 px-3 pt-2 pb-1 text-xs font-semibold text-indigo-600 dark:border-slate-800 dark:text-indigo-400"
-                  >
-                    View all YouTube &amp; IG tools →
-                  </Link>
+                  </div>
                 </div>
               )}
             </div>
 
-            <Link
-              href="/hi"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-            >
+            <Link href="/hi" className={navLinkClass(pathname.startsWith("/hi"))}>
               Hindi Tools
             </Link>
-            <Link
-              href="/guides"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-            >
+            <Link href="/guides" className={navLinkClass(pathname.startsWith("/guides"))}>
               Guides
             </Link>
-            <Link
-              href="/about"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-            >
+            <Link href="/about" className={navLinkClass(pathname === "/about")}>
               About
             </Link>
           </nav>
@@ -235,11 +240,11 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search tools"
-              className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100/80 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#a68242]/50 hover:bg-slate-100 dark:border-[#252B36] dark:bg-[#10141E]/90 dark:text-[#9CA3AF] dark:hover:border-[#C9A96E]/50 dark:hover:text-[#F5F5F7]"
             >
               <Search className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden rounded bg-white px-1.5 py-0.5 text-[10px] text-slate-400 shadow-2xs dark:bg-slate-900 md:inline">
+              <kbd className="hidden rounded-full bg-white px-1.5 py-0.5 text-[10px] text-slate-400 dark:bg-[#050507] dark:text-[#9CA3AF] md:inline">
                 ⌘K
               </kbd>
             </button>
@@ -247,9 +252,9 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
             <Link
               href={alternateHome}
               title={isHindi ? "Switch to English" : "हिंदी टूल्स (Hindi)"}
-              className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E]/90 dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/50"
             >
-              <Globe className="h-3.5 w-3.5" />
+              <Globe className="h-3.5 w-3.5 text-[#a68242] dark:text-[#C9A96E]" />
               <span>{isHindi ? "EN" : "हिंदी"}</span>
             </Link>
 
@@ -257,7 +262,7 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-              className="rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-full border border-slate-200 bg-white p-2 text-slate-700 transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E]/90 dark:text-[#9CA3AF] dark:hover:border-[#C9A96E]/50 dark:hover:text-[#C9A96E]"
             >
               {theme === "dark" ? (
                 <Sun className="h-4 w-4" />
@@ -273,7 +278,7 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
               }
               aria-label="Toggle mobile menu"
               aria-expanded={mobileOpen}
-              className="rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden"
+              className="rounded-full border border-slate-200 bg-white p-2 text-slate-700 transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E]/90 dark:text-[#F5F5F7] lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" />
@@ -284,64 +289,64 @@ export function Header({ searchTools, locale = "en" }: HeaderProps) {
           </div>
         </div>
 
-        {/* One-hand mobile navigation drawer */}
+        {/* Mobile navigation drawer */}
         {mobileOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="border-t border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-[#0b1120] lg:hidden"
+            className="border-t border-slate-200 bg-white/95 px-4 py-4 backdrop-blur-xl dark:border-[#252B36] dark:bg-[#0A0E17]/98 lg:hidden"
           >
             <div className="grid grid-cols-2 gap-2">
               <Link
                 href="/"
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-800 dark:border-slate-800 dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
               >
                 Home
               </Link>
               <Link
                 href="/tools"
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-800 dark:border-slate-800 dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
               >
                 All Tools
               </Link>
               <Link
                 href="/category/prompt-tools"
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-800 dark:border-slate-800 dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
               >
                 Prompt Tools
               </Link>
               <Link
                 href="/category/google-flow-veo-tools"
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-800 dark:border-slate-800 dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
               >
                 Flow &amp; Veo Tools
               </Link>
               <Link
                 href="/category/video-production-tools"
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-800 dark:border-slate-800 dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
               >
                 Video Production
               </Link>
               <Link
                 href="/category/youtube-social-tools"
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-800 dark:border-slate-800 dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
               >
                 YouTube Tools
               </Link>
               <Link
                 href="/hi"
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-800 dark:border-slate-800 dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
               >
                 Hindi Tools (हिंदी)
               </Link>
               <Link
                 href="/guides"
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-800 dark:border-slate-800 dark:text-slate-100"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
               >
                 Guides
               </Link>
               <Link
                 href="/about"
-                className="col-span-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-800 dark:border-slate-800 dark:text-slate-100"
+                className="col-span-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-[#0b0f19] transition-colors hover:border-[#a68242]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:border-[#C9A96E]/45"
               >
                 About &amp; Contact
               </Link>

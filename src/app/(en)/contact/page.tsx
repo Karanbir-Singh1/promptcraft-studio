@@ -26,14 +26,14 @@ export default function ContactPage() {
         <aside className="space-y-4 lg:col-span-5">
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900/60">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-              <Mail className="h-4 w-4 text-indigo-500" />
+              <Mail className="h-4 w-4 text-[#C9A96E]" />
               Direct Email
             </div>
             <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
               You can also email our editorial and support desk directly at{" "}
               <a
                 href={`mailto:${siteConfig.supportEmail}`}
-                className="font-semibold text-indigo-600 underline dark:text-indigo-400"
+                className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]"
               >
                 {siteConfig.supportEmail}
               </a>
@@ -43,7 +43,7 @@ export default function ContactPage() {
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900/60">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-              <MessageSquare className="h-4 w-4 text-indigo-500" />
+              <MessageSquare className="h-4 w-4 text-[#C9A96E]" />
               Response Expectations
             </div>
             <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
@@ -53,7 +53,7 @@ export default function ContactPage() {
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900/60">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-              <ShieldAlert className="h-4 w-4 text-indigo-500" />
+              <ShieldAlert className="h-4 w-4 text-[#C9A96E]" />
               Do Not Send Sensitive Secrets
             </div>
             <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">

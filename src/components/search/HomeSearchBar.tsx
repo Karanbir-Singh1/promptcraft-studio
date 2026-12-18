@@ -34,9 +34,9 @@ export function HomeSearchBar({ tools }: { tools: ToolSearchItem[] }) {
   };
 
   return (
-    <div className="relative mx-auto mt-8 max-w-2xl">
+    <div className="relative mx-auto mt-9 max-w-2xl">
       <form onSubmit={handleSubmit} className="relative flex items-center">
-        <Search className="pointer-events-none absolute left-4 h-5 w-5 text-slate-400" />
+        <Search className="pointer-events-none absolute left-4 h-4 w-4 text-[#9CA3AF]" />
         <input
           type="search"
           aria-label="Search creator tools"
@@ -45,11 +45,11 @@ export function HomeSearchBar({ tools }: { tools: ToolSearchItem[] }) {
           onBlur={() => setTimeout(() => setFocused(false), 160)}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search tools: Google Flow, Veo 3.1, Script-to-Video, Hindi Script, Thumbnails..."
-          className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 pr-28 pl-12 text-sm text-slate-900 shadow-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="w-full rounded-full border border-white/15 bg-[#10141E]/85 py-3.5 pr-28 pl-11 text-sm text-[#F5F5F7] shadow-2xl backdrop-blur-xl placeholder-[#9CA3AF] transition-all focus:border-[#C9A96E]/70 focus:outline-none focus:ring-4 focus:ring-[#C9A96E]/15"
         />
         <button
           type="submit"
-          className="absolute right-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+          className="cosmo-btn-gold absolute right-1.5 rounded-full px-4 py-2 text-xs font-semibold"
         >
           Find Tool
         </button>
@@ -58,23 +58,23 @@ export function HomeSearchBar({ tools }: { tools: ToolSearchItem[] }) {
       {focused && suggestions.length > 0 && (
         <ul
           aria-label="Tool suggestions"
-          className="absolute right-0 left-0 z-30 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900"
+          className="absolute right-0 left-0 z-30 mt-2 overflow-hidden rounded-2xl border border-[#252B36] bg-[#10141E]/95 shadow-2xl backdrop-blur-xl"
         >
           {suggestions.map((tool) => (
             <li key={tool.id}>
               <Link
                 href={tool.canonicalUrl}
-                className="flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-indigo-50 dark:hover:bg-slate-800"
+                className="flex items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#151B26]"
               >
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+                  <div className="truncate text-sm font-medium text-[#F5F5F7]">
                     {tool.name}
                   </div>
-                  <div className="truncate text-xs text-slate-500 dark:text-slate-400">
+                  <div className="truncate text-xs text-[#9CA3AF]">
                     {tool.tagline}
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#C9A96E]" />
               </Link>
             </li>
           ))}

@@ -40,11 +40,11 @@ export default function DmcaCopyrightPage() {
         <h2>3. Where to Send Notices</h2>
         <p>
           Email your notice directly to{" "}
-          <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]">
             {siteConfig.supportEmail}
           </a>{" "}
           or select &ldquo;Copyright / Removal Request&rdquo; in our{" "}
-          <Link href="/contact" className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          <Link href="/contact" className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]">
             Contact Form
           </Link>
           .

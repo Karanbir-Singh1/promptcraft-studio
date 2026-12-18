@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
               href="https://adssettings.google.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-indigo-600 underline dark:text-indigo-400"
+              className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]"
             >
               Google Ads Settings
             </a>
@@ -69,12 +69,12 @@ export default function PrivacyPolicyPage() {
               href="https://policies.google.com/technologies/partner-sites"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-indigo-600 underline dark:text-indigo-400"
+              className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]"
             >
               How Google uses information from sites or apps that use our services
             </a>
             , or review our{" "}
-            <Link href="/cookie-policy" className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+            <Link href="/cookie-policy" className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]">
               Cookie Policy
             </Link>
             .
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
         <h2>5. Data Retention &amp; Your Privacy Choices</h2>
         <p>
           Rate-limit windows expire automatically within seconds to minutes. Contact submissions are retained only as long as reasonably necessary to resolve your request. To request deletion or ask privacy questions, email{" "}
-          <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]">
             {siteConfig.supportEmail}
           </a>
           .

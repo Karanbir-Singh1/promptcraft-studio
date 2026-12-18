@@ -20,7 +20,7 @@ export default function TermsOfServicePage() {
         <h2>1. Acceptance of Terms</h2>
         <p>
           By accessing or using {siteConfig.brandName}, you agree to these Terms of Service and our{" "}
-          <Link href="/acceptable-use-policy" className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          <Link href="/acceptable-use-policy" className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]">
             Acceptable Use Policy
           </Link>
           .

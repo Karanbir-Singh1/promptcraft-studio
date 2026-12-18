@@ -8,7 +8,7 @@ export default function GlobalNotFound() {
     <html lang="en" className={fontClassNames}>
       <body className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-center text-slate-900 dark:bg-[#0b1120] dark:text-slate-100">
         <div className="max-w-md space-y-4">
-          <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#a68242] dark:text-[#C9A96E]">
             404 — Page Not Found
           </p>
           <h1 className="text-3xl font-bold tracking-tight">
@@ -20,7 +20,7 @@ export default function GlobalNotFound() {
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
               href="/"
-              className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="cosmo-btn-gold rounded-full px-6 py-2.5 text-sm font-semibold"
             >
               Go Home
             </Link>

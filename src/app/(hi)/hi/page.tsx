@@ -48,12 +48,12 @@ export default function HindiHubPage() {
 
       <header className="max-w-3xl">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+          <span className="rounded-full border border-[#C9A96E]/35 bg-[#C9A96E]/10 px-3 py-1 text-xs font-semibold text-[#a68242] dark:text-[#C9A96E]">
             देवनागरी हिंदी • रोमन हिंदी • हिंग्लिश
           </span>
           <Link
             href="/"
-            className="rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600 hover:border-indigo-300 dark:border-slate-700 dark:text-slate-300"
+            className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-[#C9A96E]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#9CA3AF] dark:hover:text-[#F5F5F7]"
           >
             Switch to English Home
           </Link>
@@ -78,15 +78,15 @@ export default function HindiHubPage() {
         </div>
       </section>
 
-      <section className="mt-14 border-t border-slate-200 pt-10 dark:border-slate-800">
+      <section className="mt-14 border-t border-slate-200 pt-10 dark:border-[#252B36]">
         <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
-            <BookOpen className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+          <h2 className="flex items-center gap-2 text-xl font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
+            <BookOpen className="h-5 w-5 text-[#a68242] dark:text-[#C9A96E]" />
             संबंधित क्रिएटर गाइड्स
           </h2>
           <Link
             href="/guides"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#a68242] hover:underline dark:text-[#C9A96E]"
           >
             All Guides <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -96,12 +96,12 @@ export default function HindiHubPage() {
             <Link
               key={g.slug}
               href={`/guides/${g.slug}`}
-              className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900/70"
+              className="cosmo-card cosmo-card-hover rounded-2xl p-5"
             >
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
                 {g.title}
               </h3>
-              <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+              <p className="mt-2 text-xs text-slate-600 dark:text-[#9CA3AF]">
                 {g.excerpt}
               </p>
             </Link>

@@ -16,7 +16,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "light",
+  theme: "dark",
   toggleTheme: () => {},
   setTheme: () => {},
 });
@@ -34,7 +34,7 @@ function getThemeSnapshot(): Theme {
 }
 
 function getThemeServerSnapshot(): Theme {
-  return "light";
+  return "dark";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -74,10 +74,11 @@ export function ThemeInitScript() {
     (function() {
       try {
         var stored = localStorage.getItem('${THEME_STORAGE_KEY}');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var dark = stored ? stored === 'dark' : prefersDark;
+        var dark = stored ? stored === 'dark' : true;
         document.documentElement.classList.toggle('dark', dark);
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
     })();
   `;
   return <script dangerouslySetInnerHTML={{ __html: script }} />;

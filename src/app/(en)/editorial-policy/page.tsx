@@ -41,7 +41,7 @@ export default function EditorialPolicyPage() {
         <h2>4. Corrections</h2>
         <p>
           Spot an outdated parameter or wording mistake? Let us know via our{" "}
-          <Link href="/contact" className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          <Link href="/contact" className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]">
             Contact Us
           </Link>{" "}
           page so we can review and update the guide promptly.

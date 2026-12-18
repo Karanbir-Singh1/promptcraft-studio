@@ -60,7 +60,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/70"
+      className="cosmo-card space-y-4 rounded-2xl p-6"
     >
       {/* Hidden honeypot against automated spam */}
       <div className="hidden" aria-hidden="true">
@@ -92,7 +92,7 @@ export function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Alex Rivera"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-100"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-[#0b0f19] focus:border-[#C9A96E] focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/20 dark:border-[#252B36] dark:bg-[#0A0E17] dark:text-[#F5F5F7]"
           />
         </div>
         <div>
@@ -110,7 +110,7 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="alex@example.com"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-100"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-[#0b0f19] focus:border-[#C9A96E] focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/20 dark:border-[#252B36] dark:bg-[#0A0E17] dark:text-[#F5F5F7]"
           />
         </div>
       </div>
@@ -127,7 +127,7 @@ export function ContactForm() {
             id="contact-category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-100"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-[#0b0f19] focus:border-[#C9A96E] focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/20 dark:border-[#252B36] dark:bg-[#0A0E17] dark:text-[#F5F5F7]"
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
@@ -152,7 +152,7 @@ export function ContactForm() {
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="Short summary of your inquiry"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-100"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-[#0b0f19] focus:border-[#C9A96E] focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/20 dark:border-[#252B36] dark:bg-[#0A0E17] dark:text-[#F5F5F7]"
           />
         </div>
       </div>
@@ -173,7 +173,7 @@ export function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Please describe your question, bug report, or request..."
-          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-100"
+          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-[#0b0f19] focus:border-[#C9A96E] focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/20 dark:border-[#252B36] dark:bg-[#0A0E17] dark:text-[#F5F5F7]"
         />
       </div>
 
@@ -199,7 +199,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+        className="cosmo-btn-gold inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold disabled:opacity-60"
       >
         {status === "submitting" ? (
           <>

@@ -272,23 +272,23 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
   return (
     <section
       aria-label="Interactive tool workspace"
-      className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/75"
+      className="cosmo-card overflow-hidden rounded-2xl"
     >
       {/* Top Bar: Presets, Mode Switcher, Favorite & History */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-6 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-3 sm:px-6 dark:border-[#252B36] dark:bg-[#0A0E17]/90">
         <div className="flex flex-wrap items-center gap-2">
           <div
             role="group"
             aria-label="Generation mode"
-            className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800"
+            className="inline-flex rounded-full border border-slate-200 bg-white p-0.5 dark:border-[#252B36] dark:bg-[#10141E]"
           >
             <button
               type="button"
               onClick={() => setMode("template")}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 mode === "template"
-                  ? "bg-white text-slate-900 shadow-2xs dark:bg-slate-900 dark:text-white"
-                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                  ? "bg-slate-900 text-white shadow-2xs dark:bg-[#151B26] dark:text-[#F5F5F7]"
+                  : "text-slate-600 hover:text-slate-900 dark:text-[#9CA3AF] dark:hover:text-[#F5F5F7]"
               }`}
             >
               {isHindi ? "तुरंत टेम्पलेट" : "Instant Template"}
@@ -296,17 +296,17 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
             <button
               type="button"
               onClick={() => setMode("ai")}
-              className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 mode === "ai"
-                  ? "bg-indigo-600 text-white shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                  ? "bg-[#C9A96E] text-[#050507] shadow-2xs"
+                  : "text-slate-600 hover:text-slate-900 dark:text-[#9CA3AF] dark:hover:text-[#F5F5F7]"
               }`}
             >
               <Sparkles className="h-3 w-3" />
               {isHindi ? "AI सुधार (Gemini)" : "AI Refinement"}
             </button>
           </div>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+          <span className="text-[11px] text-slate-500 dark:text-[#9CA3AF]">
             {sessionCount}/{siteConfig.features.maxDailySessionGenerations}{" "}
             {isHindi ? "सत्र उपयोग" : "session runs"}
           </span>
@@ -317,7 +317,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
             <button
               type="button"
               onClick={handleLoadExample}
-              className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#C9A96E]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:bg-[#151B26]"
             >
               {isHindi ? "उदाहरण लोड करें" : "Load Example"}
             </button>
@@ -325,7 +325,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
           <button
             type="button"
             onClick={() => setShowHistory((s) => !s)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#C9A96E]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:bg-[#151B26]"
           >
             <History className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{isHindi ? "इतिहास" : "History"}</span>
@@ -335,10 +335,10 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
             onClick={handleToggleFavorite}
             aria-pressed={isFavorite}
             aria-label={isFavorite ? "Remove from favorites" : "Save tool to favorites"}
-            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
               isFavorite
-                ? "border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
-                : "border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                ? "border-[#C9A96E]/50 bg-[#C9A96E]/15 text-[#a68242] dark:text-[#C9A96E]"
+                : "border-slate-200 bg-white text-slate-700 hover:border-[#C9A96E]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:bg-[#151B26]"
             }`}
           >
             <Bookmark className="h-3.5 w-3.5" />
@@ -351,8 +351,8 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
 
       {/* Optional Editable Presets Strip */}
       {tool.presets && tool.presets.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50/70 px-4 py-2.5 sm:px-6 dark:border-slate-800 dark:bg-slate-950/40">
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50/50 px-4 py-2.5 sm:px-6 dark:border-[#252B36] dark:bg-[#050507]/60">
+          <span className="text-xs font-medium text-slate-500 dark:text-[#9CA3AF]">
             {isHindi ? "प्रीसेट:" : "Presets:"}
           </span>
           {tool.presets.map((preset) => (
@@ -360,7 +360,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
               key={preset.id}
               type="button"
               onClick={() => handleApplyPreset(preset.values)}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-600 dark:hover:text-indigo-300"
+              className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-[#C9A96E]/60 hover:text-[#a68242] dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#9CA3AF] dark:hover:border-[#C9A96E]/50 dark:hover:text-[#F5F5F7]"
             >
               {preset.label}
             </button>
@@ -416,7 +416,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
       )}
 
       {/* Main 2-Column Desktop / Stacked Mobile Split */}
-      <div className="grid divide-y divide-slate-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800">
+      <div className="grid divide-y divide-slate-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-[#252B36]">
         {/* Left Panel: Inputs */}
         <div className="space-y-4 p-4 sm:p-6 lg:col-span-5">
           {tool.fields.map((field) => {
@@ -435,7 +435,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
                     type="checkbox"
                     checked={val === true}
                     onChange={(e) => handleFieldChange(field.name, e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-indigo-600"
+                    className="h-4 w-4 rounded border-slate-300 accent-[#C9A96E]"
                   />
                   <span className="font-medium text-slate-800 dark:text-slate-200">
                     {field.label}
@@ -466,14 +466,14 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
                     value={typeof val === "string" ? val : ""}
                     onChange={(e) => handleFieldChange(field.name, e.target.value)}
                     placeholder={field.placeholder}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:bg-slate-900"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-[#0b0f19] placeholder-slate-400 focus:border-[#C9A96E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/20 dark:border-[#252B36] dark:bg-[#0A0E17] dark:text-[#F5F5F7] dark:placeholder-[#6B7280] dark:focus:bg-[#0A0E17]"
                   />
                 ) : field.type === "select" ? (
                   <select
                     id={id}
                     value={typeof val === "string" ? val : ""}
                     onChange={(e) => handleFieldChange(field.name, e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:bg-slate-900"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-[#0b0f19] focus:border-[#C9A96E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/20 dark:border-[#252B36] dark:bg-[#0A0E17] dark:text-[#F5F5F7] dark:focus:bg-[#0A0E17]"
                   >
                     {field.options?.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -489,7 +489,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
                     value={typeof val === "string" ? val : ""}
                     onChange={(e) => handleFieldChange(field.name, e.target.value)}
                     placeholder={field.placeholder}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:bg-slate-900"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-[#0b0f19] placeholder-slate-400 focus:border-[#C9A96E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/20 dark:border-[#252B36] dark:bg-[#0A0E17] dark:text-[#F5F5F7] dark:placeholder-[#6B7280] dark:focus:bg-[#0A0E17]"
                   />
                 )}
 
@@ -516,7 +516,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
               type="button"
               onClick={handleGenerate}
               disabled={isLoading}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="cosmo-btn-gold inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isLoading ? (
                 <>
@@ -551,7 +551,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
                   {isHindi ? "जेनरेट किया गया आउटपुट" : "Generated Output"}
                 </h2>
                 {modeUsedLabel && (
-                  <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                  <span className="rounded-full border border-[#C9A96E]/35 bg-[#C9A96E]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#a68242] dark:text-[#C9A96E]">
                     {modeUsedLabel}
                   </span>
                 )}
@@ -574,7 +574,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
                     aria-pressed={isEditing}
                     className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
                       isEditing
-                        ? "border-indigo-400 bg-indigo-50 text-indigo-700 dark:border-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
+                        ? "border-[#C9A96E]/60 bg-[#C9A96E]/15 text-[#a68242] dark:text-[#C9A96E]"
                         : "border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                     }`}
                   >
@@ -617,14 +617,14 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
             )}
 
             {!output ? (
-              <div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-6 text-center dark:border-slate-700 dark:bg-slate-950/30">
-                <Sparkles className="h-7 w-7 text-indigo-500/70" />
-                <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+              <div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-6 text-center dark:border-[#252B36] dark:bg-[#050507]/70">
+                <Sparkles className="h-7 w-7 text-[#C9A96E]" />
+                <p className="mt-3 text-sm font-medium text-slate-700 dark:text-[#F5F5F7]">
                   {isHindi
                     ? "बाएं पैनल में विवरण भरें और 'जेनरेट करें' पर क्लिक करें"
                     : "Fill in your inputs and click Generate to build your result"}
                 </p>
-                <p className="mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 max-w-md text-xs text-slate-500 dark:text-[#9CA3AF]">
                   {isHindi
                     ? "तुरंत संरचना के लिए टेम्पलेट मोड चुनें, या उदाहरण देखने के लिए 'उदाहरण लोड करें' दबाएं।"
                     : "Use Instant Template for zero-latency structured output, or click Load Example to inspect a complete workflow."}
@@ -636,10 +636,10 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
                 value={output}
                 onChange={(e) => setOutput(e.target.value)}
                 rows={14}
-                className="w-full rounded-xl border border-indigo-300 bg-white p-4 font-mono text-xs leading-relaxed text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-indigo-700 dark:bg-slate-950 dark:text-slate-100"
+                className="w-full rounded-xl border border-[#C9A96E]/60 bg-white p-4 font-mono text-xs leading-relaxed text-[#0b0f19] focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/20 dark:bg-[#050507] dark:text-[#F5F5F7]"
               />
             ) : (
-              <pre className="min-h-[280px] max-h-[520px] overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800 custom-scrollbar dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">
+              <pre className="min-h-[280px] max-h-[520px] overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800 custom-scrollbar dark:border-[#252B36] dark:bg-[#050507] dark:text-[#E5E7EB]">
                 {output}
               </pre>
             )}

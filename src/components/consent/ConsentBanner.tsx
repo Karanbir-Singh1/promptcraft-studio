@@ -88,29 +88,29 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Privacy and cookie preferences"
-      className="fixed bottom-4 right-4 left-4 z-50 mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-900 sm:p-5"
+      className="fixed bottom-4 right-4 left-4 z-50 mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-2xl backdrop-blur-xl dark:border-[#252B36] dark:bg-[#10141E]/95 sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 rounded-lg bg-indigo-50 p-2 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+          <div className="mt-0.5 rounded-xl border border-[#C9A96E]/30 bg-[#C9A96E]/10 p-2 text-[#a68242] dark:text-[#C9A96E]">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="text-sm font-semibold text-[#0b0f19] dark:text-[#F5F5F7]">
               Your Privacy &amp; Cookie Choices
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
               We use essential local storage for theme preferences and optional analytics cookies only with your consent. Your prompts are never sold or sent to analytics. Read our{" "}
               <Link
                 href="/privacy-policy"
-                className="font-medium text-indigo-600 underline underline-offset-2 dark:text-indigo-400"
+                className="font-medium text-[#a68242] underline underline-offset-2 dark:text-[#C9A96E]"
               >
                 Privacy Policy
               </Link>{" "}
               and{" "}
               <Link
                 href="/cookie-policy"
-                className="font-medium text-indigo-600 underline underline-offset-2 dark:text-indigo-400"
+                className="font-medium text-[#a68242] underline underline-offset-2 dark:text-[#C9A96E]"
               >
                 Cookie Policy
               </Link>
@@ -122,40 +122,40 @@ export function ConsentBanner() {
           type="button"
           onClick={() => saveConsent(false, false)}
           aria-label="Reject non-essential cookies and close"
-          className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
+          className="rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-[#151B26] dark:hover:text-[#F5F5F7]"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       {showCustomize && (
-        <div className="mt-4 space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60">
+        <div className="mt-4 space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-[#252B36] dark:bg-[#0A0E17]">
           <div className="flex items-center justify-between">
-            <span className="font-medium text-slate-900 dark:text-slate-100">
+            <span className="font-medium text-[#0b0f19] dark:text-[#F5F5F7]">
               Essential Preferences (Theme &amp; Local Favorites)
             </span>
-            <span className="text-slate-500">Always active</span>
+            <span className="text-slate-500 dark:text-[#9CA3AF]">Always active</span>
           </div>
           <label className="flex cursor-pointer items-center justify-between">
-            <span className="text-slate-700 dark:text-slate-300">
+            <span className="text-slate-700 dark:text-[#9CA3AF]">
               Consent-aware Analytics (Usage counts without prompt text)
             </span>
             <input
               type="checkbox"
               checked={analytics}
               onChange={(e) => setAnalytics(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-600"
+              className="h-4 w-4 rounded border-slate-300 accent-[#C9A96E]"
             />
           </label>
           <label className="flex cursor-pointer items-center justify-between">
-            <span className="text-slate-700 dark:text-slate-300">
+            <span className="text-slate-700 dark:text-[#9CA3AF]">
               Advertising Personalization (Applies when ads are enabled)
             </span>
             <input
               type="checkbox"
               checked={advertising}
               onChange={(e) => setAdvertising(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-600"
+              className="h-4 w-4 rounded border-slate-300 accent-[#C9A96E]"
             />
           </label>
         </div>
@@ -165,14 +165,14 @@ export function ConsentBanner() {
         <button
           type="button"
           onClick={() => setShowCustomize((prev) => !prev)}
-          className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#252B36] dark:text-[#9CA3AF] dark:hover:border-[#C9A96E]/45 dark:hover:text-[#F5F5F7]"
         >
           {showCustomize ? "Hide Options" : "Manage Choices"}
         </button>
         <button
           type="button"
           onClick={() => saveConsent(false, false)}
-          className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#252B36] dark:text-[#9CA3AF] dark:hover:border-[#C9A96E]/45 dark:hover:text-[#F5F5F7]"
         >
           Essential Only
         </button>
@@ -180,7 +180,7 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={() => saveConsent(analytics, advertising)}
-            className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+            className="cosmo-btn-gold rounded-full px-4 py-1.5 text-xs font-semibold"
           >
             Save Preferences
           </button>
@@ -188,7 +188,7 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={() => saveConsent(true, true)}
-            className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+            className="cosmo-btn-gold rounded-full px-4 py-1.5 text-xs font-semibold"
           >
             Accept All
           </button>

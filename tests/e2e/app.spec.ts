@@ -25,12 +25,13 @@ test.describe("PromptCraft Studio Production E2E", () => {
     await expect(canonical).toHaveCount(1);
     await expect(page.locator('link[rel="alternate"][hreflang="hi"]')).toHaveCount(1);
 
-    // Toggle dark theme and verify persistence across reload
-    const themeBtn = page.getByRole("button", { name: /Switch to dark theme/i });
+    // Verify default dark theme and toggle to light theme with persistence across reload
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    const themeBtn = page.getByRole("button", { name: /Switch to light theme/i });
     await themeBtn.click();
-    await expect(page.locator("html")).toHaveClass(/dark/);
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
     await page.reload();
-    await expect(page.locator("html")).toHaveClass(/dark/);
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
 
     // Global Command Search modal keyboard navigation
     await page.getByRole("button", { name: "Search tools" }).click();

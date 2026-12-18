@@ -82,8 +82,8 @@ export default async function CategoryPage({ params }: CategoryRouteProps) {
       </section>
 
       {guides.length > 0 && (
-        <section className="mt-14 border-t border-slate-200 pt-10 dark:border-slate-800">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <section className="mt-14 border-t border-slate-200 pt-10 dark:border-[#252B36]">
+          <h2 className="text-xl font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
             Related Creator Guides
           </h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -91,12 +91,12 @@ export default async function CategoryPage({ params }: CategoryRouteProps) {
               <Link
                 key={guide.slug}
                 href={`/guides/${guide.slug}`}
-                className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900/70"
+                className="cosmo-card cosmo-card-hover rounded-2xl p-5"
               >
-                <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-base font-semibold text-[#0b0f19] dark:text-[#F5F5F7]">
                   {guide.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
                   {guide.excerpt}
                 </p>
               </Link>

@@ -47,9 +47,9 @@ export function DurationCalculatorWorkspace() {
   return (
     <section
       aria-label="Video Script Duration Calculator"
-      className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/75"
+      className="cosmo-card overflow-hidden rounded-2xl"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 sm:px-6 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/70 px-4 py-3 sm:px-6 dark:border-[#252B36] dark:bg-[#0A0E17]/90">
         <div className="flex flex-wrap items-center gap-2">
           {PACE_PRESETS.map((p) => (
             <button
@@ -58,8 +58,8 @@ export function DurationCalculatorWorkspace() {
               onClick={() => setWpm(p.wpm)}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                 wpm === p.wpm
-                  ? "bg-indigo-600 text-white"
-                  : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  ? "bg-[#C9A96E] text-[#050507]"
+                  : "border border-slate-200 bg-white text-slate-700 hover:border-[#C9A96E]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#9CA3AF] dark:hover:text-[#F5F5F7]"
               }`}
             >
               {p.label}
@@ -70,13 +70,13 @@ export function DurationCalculatorWorkspace() {
         <button
           type="button"
           onClick={() => setScript(SAMPLE_SCRIPT)}
-          className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#C9A96E]/50 dark:border-[#252B36] dark:bg-[#10141E] dark:text-[#F5F5F7] dark:hover:bg-[#151B26]"
         >
           Load Sample Script
         </button>
       </div>
 
-      <div className="grid divide-y divide-slate-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800">
+      <div className="grid divide-y divide-slate-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-[#252B36]">
         <div className="space-y-4 p-4 sm:p-6 lg:col-span-7">
           <label
             htmlFor="duration-script-input"
@@ -90,7 +90,7 @@ export function DurationCalculatorWorkspace() {
             value={script}
             onChange={(e) => setScript(e.target.value)}
             placeholder="Paste your voice-over or YouTube script here to calculate exact runtime..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-sm leading-relaxed text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-100"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-sm leading-relaxed text-[#0b0f19] placeholder-slate-400 focus:border-[#C9A96E] focus:bg-white focus:outline-none dark:border-[#252B36] dark:bg-[#0A0E17] dark:text-[#F5F5F7]"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -107,7 +107,7 @@ export function DurationCalculatorWorkspace() {
                 step={2}
                 value={wpm}
                 onChange={(e) => setWpm(Number(e.target.value))}
-                className="mt-1.5 w-full accent-indigo-600"
+                className="mt-1.5 w-full accent-[#C9A96E]"
               />
             </div>
 
@@ -139,15 +139,15 @@ export function DurationCalculatorWorkspace() {
               </button>
             </div>
 
-            <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5 dark:border-indigo-900/50 dark:bg-indigo-950/30">
-              <div className="flex items-center gap-2 text-xs font-medium text-indigo-700 dark:text-indigo-300">
+            <div className="rounded-2xl border border-[#C9A96E]/35 bg-[#C9A96E]/10 p-5 dark:bg-[#0A0E17]">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#a68242] dark:text-[#C9A96E]">
                 <Clock className="h-4 w-4" />
                 Estimated Speaking Runtime
               </div>
-              <div className="mt-2 text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+              <div className="mt-2 text-4xl font-bold tracking-tight text-[#0b0f19] dark:text-[#F5F5F7]">
                 {stats.formattedTime}
               </div>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              <p className="mt-1 text-xs text-slate-600 dark:text-[#9CA3AF]">
                 {stats.totalSeconds} seconds at {wpm} WPM
               </p>
             </div>

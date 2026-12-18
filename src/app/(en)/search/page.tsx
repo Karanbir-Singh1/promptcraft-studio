@@ -46,13 +46,13 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       </p>
 
       {matches.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+        <div className="cosmo-card mt-8 rounded-2xl p-8 text-center">
+          <p className="text-sm text-slate-600 dark:text-[#9CA3AF]">
             No tools matched that query. Browse our full catalog instead.
           </p>
           <Link
             href="/tools"
-            className="mt-4 inline-block rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white"
+            className="cosmo-btn-gold mt-4 inline-block rounded-full px-5 py-2 text-sm font-semibold"
           >
             Browse All Tools
           </Link>

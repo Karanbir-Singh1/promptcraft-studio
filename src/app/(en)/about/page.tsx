@@ -41,11 +41,11 @@ export default function AboutPage() {
         <h2>Contact &amp; Feedback</h2>
         <p>
           Have a bug report, feature suggestion, or policy question? Visit our{" "}
-          <Link href="/contact" className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          <Link href="/contact" className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]">
             Contact Us
           </Link>{" "}
           page or email{" "}
-          <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]">
             {siteConfig.supportEmail}
           </a>
           .
