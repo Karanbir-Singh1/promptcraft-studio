@@ -149,7 +149,11 @@ test.describe("PromptCraft Studio Production E2E", () => {
     expect(robotsTxt).toContain("Disallow: /search");
 
     const adsRes = await request.get("/ads.txt");
-    expect(adsRes.status()).toBe(404);
+    expect(adsRes.status()).toBe(200);
+    const adsTxt = await adsRes.text();
+    expect(adsTxt.trim()).toBe(
+      "google.com, pub-3256696272897164, DIRECT, f08c47fec0942fa0"
+    );
 
     const missingRes = await page.goto("/tools/ai-video-generator");
     expect(missingRes?.status()).toBe(404);

@@ -31,9 +31,18 @@ export default function CookiePolicyPage() {
       </section>
 
       <section>
-        <h2>3. Advertising Cookies (When Enabled)</h2>
+        <h2>3. Advertising Cookies (Google AdSense)</h2>
         <p>
-          Display advertising is disabled until the site completes review and approval. Once enabled, Google AdSense and participating partners may use cookies to serve relevant or non-personalized ads according to your consent status.
+          We use Google AdSense to serve advertisements. Google and participating third-party ad vendors may use cookies to serve personalized or non-personalized ads according to your consent status and regional privacy settings. You can opt out of personalized advertising anytime via{" "}
+          <a
+            href="https://adssettings.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-indigo-600 underline dark:text-indigo-400"
+          >
+            Google Ads Settings
+          </a>
+          .
         </p>
       </section>
 

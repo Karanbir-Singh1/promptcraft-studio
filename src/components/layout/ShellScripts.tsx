@@ -16,31 +16,22 @@ export function getSerializedSearchTools(): ToolSearchItem[] {
   }));
 }
 
+export function ConsentModeInitScript() {
+  return (
+    <script
+      dangerouslySetInnerHTML={{
+        __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500});`,
+      }}
+    />
+  );
+}
+
 export function ShellAnalyticsAndAdScripts() {
   const gaId = siteConfig.analytics.gaMeasurementId;
-  const adsActive =
-    siteConfig.ads.enabled && Boolean(siteConfig.ads.publisherId);
   const cmpUrl = siteConfig.ads.cmpScriptUrl;
 
   return (
     <>
-      {/* Google Consent Mode v2 default-denied baseline before optional GA4/AdSense */}
-      {(gaId || adsActive) && (
-        <Script id="consent-mode-defaults" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('consent', 'default', {
-              'ad_storage': 'denied',
-              'ad_user_data': 'denied',
-              'ad_personalization': 'denied',
-              'analytics_storage': 'denied',
-              'wait_for_update': 500
-            });
-          `}
-        </Script>
-      )}
-
       {cmpUrl && (
         <Script src={cmpUrl} strategy="afterInteractive" />
       )}
@@ -60,15 +51,6 @@ export function ShellAnalyticsAndAdScripts() {
             `}
           </Script>
         </>
-      )}
-
-      {adsActive && (
-        <Script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteConfig.ads.publisherId}`}
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
       )}
     </>
   );

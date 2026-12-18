@@ -55,7 +55,7 @@ export const siteConfig = {
     publisherId:
       process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID?.trim() ||
       process.env.ADSENSE_PUBLISHER_ID?.trim() ||
-      "",
+      "ca-pub-3256696272897164",
     cmpScriptUrl: process.env.NEXT_PUBLIC_CMP_SCRIPT_URL?.trim() || "",
   },
   features: {

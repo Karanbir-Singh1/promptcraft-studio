@@ -3,11 +3,11 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
+import fs from "node:fs";
 import { NextRequest } from "next/server";
 import { POST as generatePost } from "@/app/api/generate/route";
 import { POST as imagePost } from "@/app/api/image-to-prompt/route";
 import { POST as contactPost } from "@/app/api/contact/route";
-import { GET as adsTxtGet } from "@/app/ads.txt/route";
 
 describe("API Routes & ads.txt Integration", () => {
   it("POST /api/generate returns template output and graceful AI fallback when key missing", async () => {
@@ -159,22 +159,13 @@ describe("API Routes & ads.txt Integration", () => {
     expect((await res.json()).success).toBe(true);
   });
 
-  it("GET /ads.txt returns 404 when no publisher ID is configured and 200 when set", async () => {
-    const prev = process.env.ADSENSE_PUBLISHER_ID;
-    const prevPub = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID;
-    delete process.env.ADSENSE_PUBLISHER_ID;
-    delete process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID;
-
-    const r404 = await adsTxtGet();
-    expect(r404.status).toBe(404);
-
-    process.env.ADSENSE_PUBLISHER_ID = "pub-1234567890123456";
-    const r200 = await adsTxtGet();
-    expect(r200.status).toBe(200);
-    expect(await r200.text()).toContain("google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0");
-
-    if (prev) process.env.ADSENSE_PUBLISHER_ID = prev;
-    else delete process.env.ADSENSE_PUBLISHER_ID;
-    if (prevPub) process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID = prevPub;
+  it("public/ads.txt serves the authorized Google AdSense publisher entry", () => {
+    const adsTxt = fs.readFileSync(
+      new URL("../../public/ads.txt", import.meta.url),
+      "utf8"
+    );
+    expect(adsTxt.trim()).toBe(
+      "google.com, pub-3256696272897164, DIRECT, f08c47fec0942fa0"
+    );
   });
 });

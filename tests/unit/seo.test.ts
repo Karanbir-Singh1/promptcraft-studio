@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -126,5 +128,16 @@ describe("Technical SEO, Hreflang, JSON-LD & Sitemap", () => {
     expect(rules.disallow).toContain("/api/");
     expect(rules.disallow).toContain("/search");
     expect(cfg.sitemap).toBe(`${PRODUCTION_ORIGIN}/sitemap.xml`);
+  });
+
+  it("configures public/ads.txt and AdSense publisher ID without enabling manual AdSlot units", () => {
+    const adsTxt = fs
+      .readFileSync(path.resolve("public", "ads.txt"), "utf8")
+      .trim();
+    expect(adsTxt).toBe(
+      "google.com, pub-3256696272897164, DIRECT, f08c47fec0942fa0"
+    );
+    expect(siteConfig.ads.publisherId).toBe("ca-pub-3256696272897164");
+    expect(siteConfig.ads.enabled).toBe(false);
   });
 });

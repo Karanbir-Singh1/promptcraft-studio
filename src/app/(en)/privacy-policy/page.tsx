@@ -55,11 +55,29 @@ export default function PrivacyPolicyPage() {
             <strong>Consent-Aware Analytics:</strong> When Google Analytics 4 is enabled, non-essential analytics storage remains denied by default until you opt in via our privacy banner. We never transmit user prompt text or uploaded filenames to analytics services.
           </li>
           <li>
-            <strong>Advertising &amp; Google AdSense:</strong> Advertising is disabled until site review and approval. When active, third-party ad vendors including Google may use cookies or device identifiers in accordance with your consent choices (including EEA, UK, and Switzerland CMP preferences) to serve and measure ads. You can manage choices anytime via our{" "}
+            <strong>Advertising &amp; Google AdSense:</strong> We use Google AdSense to display advertisements on {siteConfig.brandName}. Third-party vendors, including Google, use cookies or device identifiers to serve ads based on a user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet, subject to your consent choices (including Google Consent Mode v2 and EEA, UK, and Switzerland CMP preferences). You may opt out of personalized advertising by visiting{" "}
+            <a
+              href="https://adssettings.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-indigo-600 underline dark:text-indigo-400"
+            >
+              Google Ads Settings
+            </a>
+            , learn more in{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-indigo-600 underline dark:text-indigo-400"
+            >
+              How Google uses information from sites or apps that use our services
+            </a>
+            , or review our{" "}
             <Link href="/cookie-policy" className="font-semibold text-indigo-600 underline dark:text-indigo-400">
               Cookie Policy
-            </Link>{" "}
-            or Google Ads Settings.
+            </Link>
+            .
           </li>
         </ul>
       </section>

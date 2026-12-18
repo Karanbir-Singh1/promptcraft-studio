@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import {
+  ConsentModeInitScript,
   getSerializedSearchTools,
   ShellAnalyticsAndAdScripts,
 } from "@/components/layout/ShellScripts";
@@ -41,6 +42,12 @@ export default function EnglishRootLayout({
     <html lang="en" className={`${fontClassNames} h-full`} suppressHydrationWarning>
       <head>
         <ThemeInitScript />
+        <ConsentModeInitScript />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3256696272897164"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="flex min-h-full flex-col bg-white text-slate-900 dark:bg-[#0b1120] dark:text-slate-100">
         <ShellAnalyticsAndAdScripts />
