@@ -374,15 +374,28 @@ export function buildMultilingualToolOutput(
       const targetLang = s(inputs, "targetLanguage", "Spanish");
       const tone = s(inputs, "tone", "Natural & Idiomatic");
       const detected = sourceLang === "Auto-detect" ? detectLanguageDeterministic(source) : null;
+      const phrasebook: Record<string, Record<string, string>> = {
+        hello: { Spanish: "Hola", French: "Bonjour", German: "Hallo", Portuguese: "Olá", Arabic: "مرحباً", Hindi: "नमस्ते", Chinese: "你好", Japanese: "こんにちは", Korean: "안녕하세요", Russian: "Привет", Italian: "Ciao", Bengali: "নমস্কার", Punjabi: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ" },
+        "thank you": { Spanish: "Gracias", French: "Merci", German: "Danke", Portuguese: "Obrigado", Arabic: "شكراً لك", Hindi: "धन्यवाद", Chinese: "谢谢", Japanese: "ありがとうございます", Korean: "감사합니다", Russian: "Спасибо", Italian: "Grazie", Bengali: "ধন্যবাদ", Punjabi: "ਧੰਨਵਾਦ" },
+        "welcome": { Spanish: "Bienvenido", French: "Bienvenue", German: "Willkommen", Portuguese: "Bem-vindo", Arabic: "أهلاً وسهلاً", Hindi: "स्वागत है", Chinese: "欢迎", Japanese: "ようこそ", Korean: "환영합니다", Russian: "Добро пожаловать", Italian: "Benvenuto", Bengali: "স্বাগতম", Punjabi: "ਜੀ ਆਇਆਂ ਨੂੰ" },
+      };
+      const normalizedKey = source.toLowerCase().replace(/[.!?]+$/, "").trim();
+      const directMatch = phrasebook[normalizedKey]?.[targetLang];
+
+      if (directMatch) {
+        return [
+          `[Verified Built-In Translation | ${detected ? detected.language : sourceLang} → ${targetLang}]`,
+          "",
+          directMatch,
+        ].join("\n");
+      }
+
       return [
-        `[Translation Brief | Source: ${detected ? detected.language : sourceLang} → Target: ${targetLang}]`,
-        `Tone: ${tone}`,
+        `[Source Analysis | Detected: ${detected ? `${detected.language} (${detected.script}, ${detected.direction})` : sourceLang} → Target: ${targetLang}]`,
+        `Requested Style: ${tone}`,
         "",
-        "[Source Text]",
-        source,
-        "",
-        `[Translation Ready for ${targetLang}]`,
-        `Note: Template Mode preserves your source text and builds a verified translation brief (including automatic source detection: ${detected ? `${detected.language}, ${detected.script} script` : sourceLang}). Enable "AI Refinement" (Gemini) for full neural translation into natural ${targetLang}.`,
+        "Full free-form neural translation requires AI Refinement mode with server-side GEMINI_API_KEY configured.",
+        "Switch the workspace toggle above to \"AI Refinement\" once GEMINI_API_KEY is active in your deployment to receive direct, idiomatic translated text.",
       ].join("\n");
     }
 
@@ -477,17 +490,16 @@ export function buildMultilingualToolOutput(
       const preserveParams = inputs.preserveParameters !== false;
       const extractedParams = prompt.match(/(--[a-z]+\s+[^\s]+|\{\{[^}]+\}\}|\[[A-Z0-9_]+\])/g) || [];
       return [
-        `[Multilingual Prompt Translation Spec | Target: ${targetLang}]`,
+        `[Prompt Token Audit | Target: ${targetLang}]`,
         `Preserve Technical Tokens: ${preserveParams ? "Yes" : "No"}`,
         extractedParams.length
-          ? `Protected Tokens: ${extractedParams.join(", ")}`
+          ? `Protected Tokens Preserved: ${extractedParams.join(", ")}`
           : "Protected Tokens: None detected",
         "",
-        "[Original Prompt]",
+        "[Source Prompt]",
         prompt,
         "",
-        `[Actionable Output for ${targetLang}]`,
-        `Translate the natural-language instructions above into idiomatic ${targetLang} while keeping all parameter flags, variables, and aspect ratios untouched. Enable "AI Refinement" to execute live translation via Gemini.`,
+        "Free-form prompt translation into " + targetLang + " requires AI Refinement mode (server-side GEMINI_API_KEY). In Template Mode, technical flags and variables are audited and isolated above without fabricating a translation.",
       ].join("\n");
     }
 

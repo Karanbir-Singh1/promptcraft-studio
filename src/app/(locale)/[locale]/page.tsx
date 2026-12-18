@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, Globe2, Languages, PenTool, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe2, Languages, PenTool, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
   DYNAMIC_HUB_LOCALES,
@@ -9,14 +9,15 @@ import {
   isDynamicHubLocale,
   LANGUAGE_LIST,
   LANGUAGES,
+  type DynamicHubLocale,
 } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { getLocalizedToolText } from "@/lib/i18n/tool-translations";
 import { getToolsByCategory } from "@/data/tools";
-import { getAllGuides } from "@/data/guides";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildWebPageJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ToolCard } from "@/components/tools/ToolCard";
+import type { ToolDefinition } from "@/types/tool";
 
 export const dynamicParams = false;
 
@@ -43,6 +44,51 @@ export async function generateMetadata({
   });
 }
 
+function LocalizedToolCard({
+  tool,
+  locale,
+  languageName,
+  nativeName,
+  openLabel,
+}: {
+  tool: ToolDefinition;
+  locale: DynamicHubLocale;
+  languageName: string;
+  nativeName: string;
+  openLabel: string;
+}) {
+  const text = getLocalizedToolText(locale, tool.id, {
+    name: tool.name,
+    tagline: tool.tagline,
+  });
+  return (
+    <Link
+      href={`${tool.canonicalUrl}?lang=${encodeURIComponent(languageName)}`}
+      className="cosmo-card cosmo-card-hover group flex flex-col justify-between rounded-2xl p-5"
+    >
+      <div>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-base font-semibold text-[#0b0f19] transition-colors group-hover:text-[#a68242] dark:text-[#F5F5F7] dark:group-hover:text-[#C9A96E]">
+            {text.name}
+          </h3>
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#a68242] rtl:-scale-x-100 dark:text-[#6B7280] dark:group-hover:text-[#C9A96E]" />
+        </div>
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
+          {text.tagline}
+        </p>
+      </div>
+      <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-[#252B36]/80 dark:text-[#9CA3AF]">
+        <span className="rounded-full border border-[#C9A96E]/30 bg-[#C9A96E]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#a68242] dark:text-[#C9A96E]">
+          {nativeName}
+        </span>
+        <span className="transition-colors group-hover:text-[#0b0f19] dark:group-hover:text-[#F5F5F7]">
+          {openLabel}
+        </span>
+      </div>
+    </Link>
+  );
+}
+
 export default async function LocalizedHubPage({
   params,
 }: {
@@ -57,9 +103,23 @@ export default async function LocalizedHubPage({
   const dict = getDictionary(locale);
   const writingTools = getToolsByCategory("writing-tools");
   const languageTools = getToolsByCategory("language-tools");
-  const promptTools = getToolsByCategory("prompt-tools").slice(0, 6);
-  const contentTools = getToolsByCategory("youtube-social-tools").slice(0, 6);
-  const guides = getAllGuides().slice(0, 3);
+  const promptTools = getToolsByCategory("prompt-tools").filter((t) =>
+    [
+      "chatgpt-prompt-generator",
+      "gemini-prompt-generator",
+      "claude-prompt-generator",
+      "negative-prompt-generator",
+      "prompt-template-builder",
+    ].includes(t.id)
+  );
+  const contentTools = getToolsByCategory("youtube-social-tools").filter((t) =>
+    [
+      "social-media-caption-generator",
+      "blog-title-generator",
+      "seo-meta-description-generator",
+      "keyword-idea-generator",
+    ].includes(t.id)
+  );
 
   return (
     <>
@@ -120,7 +180,7 @@ export default async function LocalizedHubPage({
               <ArrowRight className="h-4 w-4 text-[#C9A96E] rtl:rotate-180" />
             </Link>
             <Link
-              href="/tools/language-translator"
+              href={`/tools/language-translator?lang=${encodeURIComponent(meta.englishName)}`}
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#10141E]/80 px-5 py-3 text-sm font-medium text-[#F5F5F7] backdrop-blur-md transition-all hover:border-[#C9A96E]/55 hover:bg-[#151B26]"
             >
               {dict.hub.tryTranslatorCta}
@@ -131,7 +191,7 @@ export default async function LocalizedHubPage({
 
       <div className="cosmo-horizon-divider" />
 
-      {/* Writing Tools */}
+      {/* Writing Tools (100% Localized Cards) */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2.5">
           <PenTool className="h-5 w-5 text-[#C9A96E]" />
@@ -144,14 +204,21 @@ export default async function LocalizedHubPage({
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {writingTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
+            <LocalizedToolCard
+              key={tool.id}
+              tool={tool}
+              locale={locale}
+              languageName={meta.englishName}
+              nativeName={meta.nativeName}
+              openLabel={dict.hub.openWorkspace}
+            />
           ))}
         </div>
       </section>
 
       <div className="cosmo-horizon-divider" />
 
-      {/* Language & Translation Tools */}
+      {/* Language & Translation Tools (100% Localized Cards) */}
       <section className="bg-[#f1f4f9] px-4 py-14 sm:px-6 lg:px-8 dark:bg-[#0A0E17]">
         <div className="mx-auto max-w-7xl">
           <div className="flex items-center gap-2.5">
@@ -165,7 +232,14 @@ export default async function LocalizedHubPage({
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {languageTools.map((tool) => (
-              <ToolCard key={tool.id} tool={tool} />
+              <LocalizedToolCard
+                key={tool.id}
+                tool={tool}
+                locale={locale}
+                languageName={meta.englishName}
+                nativeName={meta.nativeName}
+                openLabel={dict.hub.openWorkspace}
+              />
             ))}
           </div>
         </div>
@@ -173,7 +247,7 @@ export default async function LocalizedHubPage({
 
       <div className="cosmo-horizon-divider" />
 
-      {/* AI Prompt Engineering Tools */}
+      {/* AI Prompt Engineering Tools (100% Localized Cards) */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2.5">
           <Sparkles className="h-5 w-5 text-[#C9A96E]" />
@@ -186,14 +260,21 @@ export default async function LocalizedHubPage({
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {promptTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
+            <LocalizedToolCard
+              key={tool.id}
+              tool={tool}
+              locale={locale}
+              languageName={meta.englishName}
+              nativeName={meta.nativeName}
+              openLabel={dict.hub.openWorkspace}
+            />
           ))}
         </div>
       </section>
 
       <div className="cosmo-horizon-divider" />
 
-      {/* Content & SEO Tools */}
+      {/* Content & SEO Tools (100% Localized Cards) */}
       <section className="bg-[#f1f4f9] px-4 py-14 sm:px-6 lg:px-8 dark:bg-[#0A0E17]">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-2xl font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
@@ -202,9 +283,16 @@ export default async function LocalizedHubPage({
           <p className="mt-1.5 text-sm text-slate-600 dark:text-[#9CA3AF]">
             {dict.hub.contentSectionSubtitle}
           </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {contentTools.map((tool) => (
-              <ToolCard key={tool.id} tool={tool} />
+              <LocalizedToolCard
+                key={tool.id}
+                tool={tool}
+                locale={locale}
+                languageName={meta.englishName}
+                nativeName={meta.nativeName}
+                openLabel={dict.hub.openWorkspace}
+              />
             ))}
           </div>
         </div>
@@ -212,7 +300,7 @@ export default async function LocalizedHubPage({
 
       <div className="cosmo-horizon-divider" />
 
-      {/* Editorial Overview + Cross-Locale Links + Guides */}
+      {/* Localized Overview + Cross-Locale Hub Switcher */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="cosmo-card rounded-2xl p-6 sm:p-8">
           <h2 className="text-xl font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
@@ -238,36 +326,15 @@ export default async function LocalizedHubPage({
               </Link>
             ))}
           </div>
-        </div>
 
-        <div className="mt-10">
-          <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-xl font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
-              <BookOpen className="h-5 w-5 text-[#C9A96E]" />
-              {dict.hub.guidesSectionTitle}
-            </h2>
+          <div className="mt-6 pt-5 border-t border-slate-200 dark:border-[#252B36]">
             <Link
               href="/guides"
-              className="text-xs font-semibold text-[#a68242] hover:underline dark:text-[#C9A96E]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#a68242] hover:underline dark:text-[#C9A96E]"
             >
-              {dict.hub.allGuidesLink} →
+              {dict.hub.allGuidesLink} (English)
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </Link>
-          </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
-            {guides.map((g) => (
-              <Link
-                key={g.slug}
-                href={`/guides/${g.slug}`}
-                className="cosmo-card cosmo-card-hover rounded-2xl p-5"
-              >
-                <h3 className="text-sm font-bold text-[#0b0f19] dark:text-[#F5F5F7]">
-                  {g.title}
-                </h3>
-                <p className="mt-2 text-xs text-slate-600 dark:text-[#9CA3AF]">
-                  {g.excerpt}
-                </p>
-              </Link>
-            ))}
           </div>
         </div>
       </section>

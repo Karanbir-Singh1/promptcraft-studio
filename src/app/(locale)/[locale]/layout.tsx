@@ -4,6 +4,7 @@ import "@/app/globals.css";
 import { siteConfig } from "@/config/site";
 import { fontClassNames } from "@/lib/fonts";
 import {
+  ADSENSE_ELIGIBLE_LOCALES,
   DYNAMIC_HUB_LOCALES,
   getLocaleDir,
   isDynamicHubLocale,
@@ -81,6 +82,7 @@ export default async function LocalizedRootLayout({
 
   const dir = getLocaleDir(locale);
   const searchTools = getSerializedSearchTools();
+  const isAdSenseEligible = ADSENSE_ELIGIBLE_LOCALES.has(locale);
 
   return (
     <html
@@ -92,11 +94,13 @@ export default async function LocalizedRootLayout({
       <head>
         <ThemeInitScript />
         <ConsentModeInitScript />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3256696272897164"
-          crossOrigin="anonymous"
-        />
+        {isAdSenseEligible && (
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3256696272897164"
+            crossOrigin="anonymous"
+          />
+        )}
       </head>
       <body className="flex min-h-full flex-col bg-[#f8f9fc] text-[#0b0f19] selection:bg-[#C9A96E]/30 selection:text-white dark:bg-[#050507] dark:text-[#F5F5F7]">
         <ShellAnalyticsAndAdScripts />

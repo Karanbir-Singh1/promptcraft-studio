@@ -31,20 +31,27 @@ export default function EditorialPolicyPage() {
       </section>
 
       <section>
-        <h2>3. Transparency &amp; Zero Fabricated Proof</h2>
+        <h2>3. Transparency, AI Disclosures &amp; Zero Fabricated Proof</h2>
         <p>
-          We never fabricate user counts, testimonials, review scores, product test results, or performance promises. Planned features that require paid external APIs remain clearly gated and excluded from public navigation until verified.
+          We clearly distinguish deterministic template outputs from AI-generated responses inside every workspace. We never fabricate user counts, testimonials, review scores, author credentials, or performance promises. Planned features that require unconfigured paid APIs remain gated and excluded from public navigation and sitemaps.
         </p>
       </section>
 
       <section>
-        <h2>4. Corrections</h2>
+        <h2>4. Multilingual Quality Standard</h2>
         <p>
-          Spot an outdated parameter or wording mistake? Let us know via our{" "}
+          We support 14 international languages plus Hinglish. Only completed, reviewed localized hub pages are published as indexable routes; we do not auto-generate unreviewed machine-translated filler pages solely to inflate search engine page counts.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Corrections &amp; Updates</h2>
+        <p>
+          Spot an outdated parameter, broken example, or wording mistake? Let us know via our{" "}
           <Link href="/contact" className="font-semibold text-[#a68242] underline dark:text-[#C9A96E]">
             Contact Us
           </Link>{" "}
-          page so we can review and update the guide promptly.
+          page so we can review and update the page promptly.
         </p>
       </section>
     </PolicyPageShell>

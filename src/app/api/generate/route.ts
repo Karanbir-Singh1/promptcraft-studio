@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getToolById } from "@/data/tools";
 import { compileToolTemplate } from "@/lib/ai/templates";
-import { generateWithGemini, isGeminiConfigured } from "@/lib/ai/gemini";
+import {
+  GeminiServiceError,
+  generateWithGemini,
+  isGeminiConfigured,
+} from "@/lib/ai/gemini";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 import { checkContentSafety, sanitizeInputMap } from "@/lib/security/sanitize";
 import { generateRequestSchema } from "@/lib/validation/schemas";
@@ -106,6 +110,7 @@ export async function POST(request: NextRequest) {
           output: templateOutput,
           modeUsed: "template-fallback",
           modelUsed: null,
+          aiConfigured: false,
           notice:
             "AI Refinement mode is not configured on this server (GEMINI_API_KEY missing). Delivered instant structured template output instead.",
         },
@@ -130,6 +135,7 @@ export async function POST(request: NextRequest) {
           output: aiResult.text,
           modeUsed: "ai",
           modelUsed: aiResult.model,
+          aiConfigured: true,
           notice: null,
         },
         {
@@ -139,13 +145,26 @@ export async function POST(request: NextRequest) {
           },
         }
       );
-    } catch {
+    } catch (err) {
+      const geminiErr = err instanceof GeminiServiceError ? err : null;
+      const noticeByCode: Record<string, string> = {
+        QUOTA_EXCEEDED:
+          "Gemini API quota limit reached temporarily. Delivered instant structured template output as a safe fallback.",
+        TIMEOUT:
+          "Gemini AI request timed out. Delivered instant structured template output as a safe fallback.",
+        AUTH_INVALID:
+          "Server GEMINI_API_KEY was rejected by Google AI. Delivered instant structured template output as a safe fallback.",
+        MODEL_UNAVAILABLE:
+          "Configured Gemini model is unavailable. Delivered instant structured template output as a safe fallback.",
+      };
       return NextResponse.json(
         {
           output: templateOutput,
           modeUsed: "template-fallback",
           modelUsed: null,
+          aiConfigured: true,
           notice:
+            (geminiErr && noticeByCode[geminiErr.code]) ||
             "AI provider timed out or returned an error. Delivered instant structured template output as a safe fallback.",
         },
         {

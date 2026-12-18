@@ -1,8 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
+  const { dict } = useLanguage();
+
   return (
     <footer className="relative bg-[#f1f4f9] text-slate-600 dark:bg-[#050507] dark:text-[#9CA3AF]">
       <div className="cosmo-horizon-divider" />
@@ -20,7 +25,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
-              {siteConfig.tagline}. Structured AI prompt engineering, Google Flow &amp; Veo workflows, YouTube creator utilities, and Hindi/Hinglish script studios.
+              {dict.hub.subtitle}
             </p>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-slate-500 dark:text-[#6B7280]">
               {siteConfig.nonAffiliationNotice}
@@ -30,47 +35,47 @@ export function Footer() {
           {/* Tool Categories */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-widest text-[#0b0f19] dark:text-[#C9A96E]">
-              Creator Tools
+              {dict.footer.creatorTools}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/tools" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  All Published Tools
+                  {dict.nav.allTools}
                 </Link>
               </li>
               <li>
                 <Link href="/category/writing-tools" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  AI Writing &amp; Editing Tools
+                  {dict.hub.writingSectionTitle}
                 </Link>
               </li>
               <li>
                 <Link href="/category/language-tools" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  Language &amp; Translation Tools
+                  {dict.hub.languageSectionTitle}
                 </Link>
               </li>
               <li>
                 <Link href="/category/prompt-tools" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  AI Prompt &amp; Image Tools
+                  {dict.nav.promptTools}
                 </Link>
               </li>
               <li>
                 <Link href="/category/google-flow-veo-tools" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  Google Flow &amp; Veo Tools
+                  Google Flow &amp; Veo
                 </Link>
               </li>
               <li>
                 <Link href="/category/video-production-tools" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  Video Production Studio
+                  {dict.nav.videoTools}
                 </Link>
               </li>
               <li>
                 <Link href="/category/youtube-social-tools" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  YouTube &amp; Reels Tools
+                  {dict.nav.youtubeTools}
                 </Link>
               </li>
               <li>
                 <Link href="/hi" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  Hindi &amp; Hinglish Hub (हिंदी)
+                  हिन्दी / Hinglish
                 </Link>
               </li>
             </ul>
@@ -79,12 +84,12 @@ export function Footer() {
           {/* Resources & Guides */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-widest text-[#0b0f19] dark:text-[#C9A96E]">
-              Guides &amp; Workflows
+              {dict.footer.guidesWorkflows}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/guides" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  All Creator Guides
+                  {dict.hub.allGuidesLink}
                 </Link>
               </li>
               <li>
@@ -118,17 +123,17 @@ export function Footer() {
           {/* Trust & Policies (AdSense Readiness) */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-widest text-[#0b0f19] dark:text-[#C9A96E]">
-              Company &amp; Policies
+              {dict.footer.companyPolicies}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/about" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  About Us
+                  {dict.nav.about}
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  Contact Us
+                  Contact
                 </Link>
               </li>
               <li>
@@ -163,7 +168,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/dmca-copyright" className="transition-colors hover:text-[#a68242] dark:hover:text-[#F5F5F7]">
-                  Copyright &amp; Removal
+                  Copyright &amp; DMCA
                 </Link>
               </li>
             </ul>
@@ -172,10 +177,10 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-6 text-xs sm:flex-row sm:items-center dark:border-[#252B36]">
           <p>
-            © {new Date().getFullYear()} {siteConfig.brandName}. Built for international creators across 14 languages.
+            © {new Date().getFullYear()} {siteConfig.brandName}.
           </p>
           <p>
-            Contact:{" "}
+            {dict.footer.contactLabel}{" "}
             <a
               href={`mailto:${siteConfig.supportEmail}`}
               className="font-medium text-[#0b0f19] underline decoration-[#C9A96E]/60 underline-offset-4 transition-colors hover:text-[#C9A96E] dark:text-[#F5F5F7]"

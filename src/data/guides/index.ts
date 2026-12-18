@@ -501,12 +501,32 @@ export const GUIDES: GuideDefinition[] = [
   },
 ];
 
+function computeReadingTimeMinutes(guide: GuideDefinition): number {
+  const parts: string[] = [guide.title, guide.excerpt];
+  for (const sec of guide.sections) {
+    parts.push(sec.heading, ...sec.paragraphs);
+    if (sec.bullets) parts.push(...sec.bullets);
+    if (sec.codeExample) parts.push(sec.codeExample);
+  }
+  const words = parts
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+const COMPUTED_GUIDES: GuideDefinition[] = GUIDES.map((guide) => ({
+  ...guide,
+  readingTimeMinutes: computeReadingTimeMinutes(guide),
+}));
+
 export function getAllGuides(): GuideDefinition[] {
-  return GUIDES;
+  return COMPUTED_GUIDES;
 }
 
 export function getGuideBySlug(slug: string): GuideDefinition | undefined {
-  return GUIDES.find((g) => g.slug === slug);
+  return COMPUTED_GUIDES.find((g) => g.slug === slug);
 }
 
 export function getRelatedGuides(slugs: string[]): GuideDefinition[] {

@@ -24,9 +24,9 @@ export default function CookiePolicyPage() {
       </section>
 
       <section>
-        <h2>2. Optional Analytics &amp; Consent Mode</h2>
+        <h2>2. Optional Analytics, Consent Mode &amp; Regional CMP</h2>
         <p>
-          When Google Analytics 4 is configured, Google Consent Mode v2 keeps <code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> set to <strong>denied</strong> by default until you explicitly choose to accept them in our privacy banner or via a certified Consent Management Platform (CMP) in the EEA, UK, and Switzerland.
+          We implement Google Consent Mode v2 with <code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> set to <strong>denied</strong> by default until you make a choice. For visitors in the EEA, UK, and Switzerland, regional advertising consent is managed through a Google-certified Consent Management Platform (IAB TCF v2.2 via Google AdSense Privacy &amp; Messaging) rather than relying solely on a custom banner.
         </p>
       </section>
 

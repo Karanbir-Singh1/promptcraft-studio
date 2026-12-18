@@ -33,6 +33,26 @@ export const DYNAMIC_HUB_LOCALES = [
   "pa",
 ] as const;
 
+/**
+ * Languages officially listed as supported by Google AdSense for ad serving.
+ * Punjabi (pa) remains available as a full utility hub without AdSense ad scripts.
+ */
+export const ADSENSE_ELIGIBLE_LOCALES = new Set<AppLocale>([
+  "en",
+  "hi",
+  "es",
+  "fr",
+  "de",
+  "pt",
+  "ar",
+  "zh",
+  "ja",
+  "ko",
+  "ru",
+  "it",
+  "bn",
+]);
+
 export type DynamicHubLocale = (typeof DYNAMIC_HUB_LOCALES)[number];
 
 export interface LanguageMeta {
